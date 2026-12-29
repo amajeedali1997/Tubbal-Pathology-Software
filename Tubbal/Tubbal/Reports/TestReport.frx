@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report ScriptLanguage="CSharp" ReportInfo.Name="TEST REPORT">
+<Dictionary>
+<TableDataSource Name="Company" ReferenceName="Data.Company" DataType="System.Int32" Enabled="true">
+<Column Name="companyname" DataType="System.String"/>
+<Column Name="address" DataType="System.String"/>
+<Column Name="city" DataType="System.String"/>
+<Column Name="state" DataType="System.String"/>
+<Column Name="phone" DataType="System.String"/>
+<Column Name="addressline" DataType="System.String"/>
+<Column Name="phoneline" DataType="System.String"/>
+<Column Name="img" DataType="System.Byte[]"/></TableDataSource>
+<TableDataSource Name="Patient" ReferenceName="Data.Patient" DataType="System.Int32" Enabled="true">
+<Column Name="opd" DataType="System.Int64"/>
+<Column Name="date" DataType="System.String"/>
+<Column Name="refby" DataType="System.String"/>
+<Column Name="patientname" DataType="System.String"/>
+<Column Name="age" DataType="System.Int32"/>
+<Column Name="gender" DataType="System.String"/>
+<Column Name="accname" DataType="System.String"/>
+<Column Name="totalcost" DataType="System.Decimal"/>
+<Column Name="discount" DataType="System.Decimal"/>
+<Column Name="advance" DataType="System.Decimal"/>
+<Column Name="netamt" DataType="System.Decimal"/></TableDataSource>
+<TableDataSource Name="Tests" ReferenceName="Data.Tests" DataType="System.Int32" Enabled="true">
+<Column Name="testname" DataType="System.String"/>
+<Column Name="category" DataType="System.String"/>
+<Column Name="unit" DataType="System.String"/>
+<Column Name="normalrange" DataType="System.String"/>
+<Column Name="result" DataType="System.String"/>
+<Column Name="notes" DataType="System.String"/>
+<Column Name="cost" DataType="System.Decimal"/></TableDataSource></Dictionary>
+<ReportPage Name="Page1" PaperWidth="210" PaperHeight="297" LeftMargin="10" TopMargin="10" RightMargin="10" BottomMargin="10">
+<ReportTitleBand Name="ReportTitle1" Width="718.2" Height="210">
+<PictureObject Name="Logo" Left="0" Top="0" Width="110" Height="70" DataColumn="Company.img"/>
+<TextObject Name="CompanyName" Left="122" Top="0" Width="596.2" Height="32" Text="[Company.companyname]" Font="Tahoma, 18pt, style=Bold" VertAlign="Center" Padding="0, 0, 0, 0" TextFill.Color="31, 56, 100"/>
+<TextObject Name="CompanyAddress" Left="122" Top="33" Width="596.2" Height="18" Text="[Company.addressline]" Font="Tahoma, 9pt" VertAlign="Center" Padding="0, 0, 0, 0" TextFill.Color="95, 105, 120"/>
+<TextObject Name="CompanyPhone" Left="122" Top="51" Width="596.2" Height="18" Text="[Company.phoneline]" Font="Tahoma, 9pt" VertAlign="Center" Padding="0, 0, 0, 0" TextFill.Color="95, 105, 120"/>
+<TextObject Name="Title" Left="0" Top="80" Width="718.2" Height="26" Text="TEST REPORT" Font="Tahoma, 12pt, style=Bold" VertAlign="Center" Padding="6, 0, 6, 0" HorzAlign="Center" TextFill.Color="White" Fill.Color="31, 56, 100"/>
+<ShapeObject Name="InfoBox" Left="0" Top="116" Width="718.2" Height="82" Border.Color="205, 213, 224" Fill.Color="248, 250, 253"/>
+<TextObject Name="LL0" Left="6" Top="122" Width="96" Height="22" Text="Patient" Font="Tahoma, 9pt" VertAlign="Center" Padding="6, 0, 6, 0" TextFill.Color="95, 105, 120"/>
+<TextObject Name="LV0" Left="102" Top="122" Width="320" Height="22" Text="[Patient.patientname]" Font="Tahoma, 9pt, style=Bold" VertAlign="Center" Padding="6, 0, 6, 0"/>
+<TextObject Name="LL1" Left="6" Top="146" Width="96" Height="22" Text="Age / Gender" Font="Tahoma, 9pt" VertAlign="Center" Padding="6, 0, 6, 0" TextFill.Color="95, 105, 120"/>
+<TextObject Name="LV1" Left="102" Top="146" Width="320" Height="22" Text="[Patient.age] / [Patient.gender]" Font="Tahoma, 9pt, style=Bold" VertAlign="Center" Padding="6, 0, 6, 0"/>
+<TextObject Name="LL2" Left="6" Top="170" Width="96" Height="22" Text="Referred by" Font="Tahoma, 9pt" VertAlign="Center" Padding="6, 0, 6, 0" TextFill.Color="95, 105, 120"/>
+<TextObject Name="LV2" Left="102" Top="170" Width="320" Height="22" Text="[Patient.refby]" Font="Tahoma, 9pt, style=Bold" VertAlign="Center" Padding="6, 0, 6, 0"/>
+<TextObject Name="RL0" Left="440" Top="122" Width="86" Height="22" Text="OPD No" Font="Tahoma, 9pt" VertAlign="Center" Padding="6, 0, 6, 0" TextFill.Color="95, 105, 120"/>
+<TextObject Name="RV0" Left="526" Top="122" Width="186" Height="22" Text="[Patient.opd]" Font="Tahoma, 9pt, style=Bold" VertAlign="Center" Padding="6, 0, 6, 0"/>
+<TextObject Name="RL1" Left="440" Top="146" Width="86" Height="22" Text="Date" Font="Tahoma, 9pt" VertAlign="Center" Padding="6, 0, 6, 0" TextFill.Color="95, 105, 120"/>
+<TextObject Name="RV1" Left="526" Top="146" Width="186" Height="22" Text="[Patient.date]" Font="Tahoma, 9pt, style=Bold" VertAlign="Center" Padding="6, 0, 6, 0"/></ReportTitleBand>
+<PageHeaderBand Name="PageHeader1" Top="214" Width="718.2" Height="26">
+<TextObject Name="H0" Left="0" Top="0" Width="200" Height="24" Text="Test" Font="Tahoma, 9pt, style=Bold" VertAlign="Center" Padding="6, 0, 6, 0" TextFill.Color="White" Fill.Color="31, 56, 100"/>
+<TextObject Name="H1" Left="200" Top="0" Width="112" Height="24" Text="Result" Font="Tahoma, 9pt, style=Bold" VertAlign="Center" Padding="6, 0, 6, 0" TextFill.Color="White" Fill.Color="31, 56, 100"/>
+<TextObject Name="H2" Left="312" Top="0" Width="96" Height="24" Text="Unit" Font="Tahoma, 9pt, style=Bold" VertAlign="Center" Padding="6, 0, 6, 0" TextFill.Color="White" Fill.Color="31, 56, 100"/>
+<TextObject Name="H3" Left="408" Top="0" Width="216" Height="24" Text="Normal Range" Font="Tahoma, 9pt, style=Bold" VertAlign="Center" Padding="6, 0, 6, 0" TextFill.Color="White" Fill.Color="31, 56, 100"/>
+<TextObject Name="H4" Left="624" Top="0" Width="94.2" Height="24" Text="Notes" Font="Tahoma, 9pt, style=Bold" VertAlign="Center" Padding="6, 0, 6, 0" TextFill.Color="White" Fill.Color="31, 56, 100"/></PageHeaderBand>
+<GroupHeaderBand Name="GroupHeader1" Top="244" Width="718.2" Height="24" KeepWithData="true" Condition="[Tests.category]" SortOrder="None">
+<TextObject Name="Category" Left="0" Top="1" Width="718.2" Height="22" Text="[Tests.category]" Font="Tahoma, 9pt, style=Bold" VertAlign="Center" Padding="6, 0, 6, 0" TextFill.Color="31, 56, 100" Fill.Color="232, 238, 247"/>
+<DataBand Name="Data1" Top="272" Width="718.2" Height="23" CanGrow="true" DataSource="Tests">
+<TextObject Name="C0" Left="0" Top="0" Width="200" Height="23" Text="[Tests.testname]" Font="Tahoma, 9pt" VertAlign="Center" Padding="6, 0, 6, 0" CanGrow="true" GrowToBottom="true" Border.Lines="Bottom" Border.Color="205, 213, 224"/>
+<TextObject Name="C1" Left="200" Top="0" Width="112" Height="23" Text="[Tests.result]" Font="Tahoma, 9pt, style=Bold" VertAlign="Center" Padding="6, 0, 6, 0" CanGrow="true" GrowToBottom="true" Border.Lines="Bottom" Border.Color="205, 213, 224"/>
+<TextObject Name="C2" Left="312" Top="0" Width="96" Height="23" Text="[Tests.unit]" Font="Tahoma, 9pt" VertAlign="Center" Padding="6, 0, 6, 0" CanGrow="true" GrowToBottom="true" Border.Lines="Bottom" Border.Color="205, 213, 224"/>
+<TextObject Name="C3" Left="408" Top="0" Width="216" Height="23" Text="[Tests.normalrange]" Font="Tahoma, 9pt" VertAlign="Center" Padding="6, 0, 6, 0" CanGrow="true" GrowToBottom="true" Border.Lines="Bottom" Border.Color="205, 213, 224"/>
+<TextObject Name="C4" Left="624" Top="0" Width="94.2" Height="23" Text="[Tests.notes]" Font="Tahoma, 9pt" VertAlign="Center" Padding="6, 0, 6, 0" CanGrow="true" GrowToBottom="true" Border.Lines="Bottom" Border.Color="205, 213, 224"/></DataBand></GroupHeaderBand>
+<ReportSummaryBand Name="ReportSummary1" Top="299" Width="718.2" Height="116">
+<TextObject Name="EndMark" Left="0" Top="12" Width="718.2" Height="18" Text="--- End of report ---" Font="Tahoma, 8pt" VertAlign="Center" Padding="6, 0, 6, 0" HorzAlign="Center" TextFill.Color="95, 105, 120"/>
+<LineObject Name="SignLine" Left="518" Top="90" Width="200" Border.Color="95, 105, 120"/>
+<TextObject Name="Signature" Left="518" Top="94" Width="200" Height="18" Text="Authorised Signature" Font="Tahoma, 9pt" VertAlign="Center" Padding="6, 0, 6, 0" HorzAlign="Center" TextFill.Color="95, 105, 120"/></ReportSummaryBand>
+<PageFooterBand Name="PageFooter1" Top="419" Width="718.2" Height="24">
+<LineObject Name="FootLine" Left="0" Top="2" Width="718.2" Border.Color="205, 213, 224"/>
+<TextObject Name="FootPatient" Left="0" Top="5" Width="480" Height="18" Text="OPD No [Patient.opd]  |  [Patient.patientname]  |  [Patient.date]" Font="Tahoma, 8pt" VertAlign="Center" Padding="0, 0, 0, 0" TextFill.Color="95, 105, 120"/>
+<TextObject Name="PageNo" Left="500" Top="5" Width="218.20000000000005" Height="18" Text="Page [Page#] of [TotalPages#]" Font="Tahoma, 8pt" VertAlign="Center" Padding="0, 0, 0, 0" HorzAlign="Right" TextFill.Color="95, 105, 120"/></PageFooterBand>
+</ReportPage></Report>

@@ -1,400 +1,146 @@
-﻿Imports System.Data.SqlClient
-Public Class frm_testreport
-    Dim cmd, cmt As New SqlCommand
-    Dim dr As SqlDataReader
-    Dim str, st, rt As String
-    Dim da As New SqlDataAdapter
+﻿Public Class frm_testreport
 
-    Private Sub TextBox1_Click(sender As Object, e As EventArgs) Handles TextBox1.Click
-        TextBox1.SelectAll()
-    End Sub
-    Private Sub TextBox1_TextChanged(sender As Object, e As EventArgs) Handles TextBox1.TextChanged
-
-    End Sub
-    Private Sub TextBox1_KeyDown(ByVal sender As Object, ByVal e As System.Windows.Forms.KeyEventArgs) Handles TextBox1.KeyDown
-        If e.KeyCode = Keys.Enter Then
-            Try
-                openconnection()
-                str = "SELECT * FROM tbl_addpatient WHERE status=" & 0 & " AND opd=" & TextBox1.Text & " "
-                cmd = New SqlCommand(str, cn)
-                dr = cmd.ExecuteReader
-                While dr.Read
-                    DTP1.Value = dr.GetString("0")
-                    TextBox2.Text = dr.GetString("4")
-                    TextBox3.Text = dr.GetInt32("5").ToString
-                    ComboBox1.Text = dr.GetString("6")
-                    ComboBox2.Text = dr.GetString("2")
-                    ComboBox3.Text = dr.GetString("3")
-                    TextBox4.Text = dr.GetString("7")
-                    TextBox5.Text = dr.GetString("8")
-                    TextBox6.Text = dr.GetString("9")
-                    lbl_totalcost.Text = dr.GetDecimal("11").ToString("0.00")
-                    txt_discount.Text = dr.GetDecimal("12").ToString("0.00")
-                    lbl_advance.Text = dr.GetDecimal("13").ToString("0.00")
-                    lbl_netamt.Text = dr.GetDecimal("14").ToString("0.00")
-                End While
-                dr.Close()
-                closeconnection()
-            Catch ex As Exception
-                MessageBox.Show(ex.Message)
-            End Try
-            '-------------------------------------------------------------------------------------------
-            '-------------------------------------------------------------------------------------------
-            Try
-                dgvData.Rows.Clear()
-                Dim sda As New SqlDataAdapter("select * from tbl_patienttest where opd =" & TextBox1.Text & "", cn)
-                Dim dt As New DataTable
-                sda.Fill(dt)
-                For Each item As DataRow In dt.Rows
-                    Dim n As Integer = dgvData.Rows.Add()
-                    dgvData.Rows(n).Cells(1).Value = item("category").ToString()
-                    dgvData.Rows(n).Cells(2).Value = item("testname").ToString()
-                    dgvData.Rows(n).Cells(4).Value = item("unit").ToString()
-                    dgvData.Rows(n).Cells(5).Value = item("normalrange").ToString()
-                    dgvData.Rows(n).Cells(7).Value = item("cost").ToString()
-                    dgvData.Rows(n).Cells(3).Value = item("result").ToString()
-                    dgvData.Rows(n).Cells(6).Value = item("notes").ToString()
-                    dgvData.Rows(n).Cells(8).Value = item("sno").ToString()
-                Next
-                dgvData.Columns(8).Visible = False
-                closeconnection()
-                secure()
-            Catch ex As Exception
-
-            End Try
-        End If
+    Private Sub frm_testreport_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        For Each col As DataGridViewColumn In dgvData.Columns
+            col.ReadOnly = col.Index <> 3 AndAlso col.Index <> 6    ' only Result and Notes can be edited
+        Next
+        dgvData.Columns(8).Visible = False
     End Sub
 
-    Private Sub dgvData_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles dgvData.CellContentClick
+    ' Loads a patient and the tests ordered for them.
+    Public Sub LoadPatient(opd As Long)
+        Try
+            clear()
+            Dim dt As DataTable = Query("SELECT * FROM tbl_addpatient WHERE opd=@p0", opd)
+            If dt.Rows.Count = 0 Then
+                Warn("No record found for OPD No " & opd & ".", "Not Found")
+                Return
+            End If
+            Dim p As DataRow = dt.Rows(0)
+            TextBox1.Text = opd.ToString()
+            DTP1.Value = FromDbDate(p("date"))
+            TextBox2.Text = p("patientname").ToString()
+            TextBox3.Text = p("age").ToString()
+            ComboBox1.Text = p("gender").ToString()
+            ComboBox2.Text = p("refby").ToString()
+            ComboBox3.Text = p("accname").ToString()
+            TextBox4.Text = p("address").ToString()
+            TextBox5.Text = p("city").ToString()
+            TextBox6.Text = p("contact").ToString()
+            lbl_totalcost.Text = Money(p("totalcost"))
+            txt_discount.Text = Money(p("discount"))
+            lbl_advance.Text = Money(p("advance"))
+            lbl_netamt.Text = Money(p("netamt"))
+            chk_paid.Checked = Convert.ToInt32(p("paidstatus")) = 1
+            UpdateBalance()
 
+            For Each t As DataRow In Query("SELECT * FROM tbl_patienttest WHERE opd=@p0 ORDER BY sno", opd).Rows
+                dgvData.Rows.Add(dgvData.Rows.Count + 1, t("category"), t("testname"), t("result"), t("unit"), t("normalrange"), t("notes"), Money(t("cost")), t("sno"))
+            Next
+        Catch ex As Exception
+            ShowError(ex)
+        End Try
     End Sub
 
-    Private Sub dgvData_RowPostPaint(sender As Object, e As DataGridViewRowPostPaintEventArgs) Handles dgvData.RowPostPaint
-        dgvData.Rows(e.RowIndex).Cells(0).Value = (e.RowIndex + 1).ToString()
+    Private Sub UpdateBalance()
+        txt_balamt.Text = Money(Amount(lbl_netamt.Text) - Amount(txt_receivedamt.Text))
     End Sub
 
     Private Sub txt_receivedamt_Click(sender As Object, e As EventArgs) Handles txt_receivedamt.Click
         txt_receivedamt.SelectAll()
     End Sub
 
+    Private Sub txt_receivedamt_KeyPress(sender As Object, e As KeyPressEventArgs) Handles txt_receivedamt.KeyPress
+        DigitsOnly(sender, e, True)
+    End Sub
+
     Private Sub txt_receivedamt_TextChanged(sender As Object, e As EventArgs) Handles txt_receivedamt.TextChanged
-        txt_balamt.Text = Val(lbl_netamt.Text) - Val(txt_receivedamt.Text)
-    End Sub
-
-    Private Sub frm_testreport_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        If TextBox1.Text = "" Then
-            TextBox1.Focus()
-        Else
-            btn_search_Click(btn_search, New EventArgs)
-        End If
-        secure()
-
-    End Sub
-
-    Private Sub btn_cancel_Click(sender As Object, e As EventArgs) Handles btn_cancel.Click
-        clear()
+        UpdateBalance()
     End Sub
 
     Private Sub btn_save_Click(sender As Object, e As EventArgs) Handles btn_save.Click
         Try
-            For i As Integer = 0 To dgvData.Rows.Count - 1
-                str = " UPDATE tbl_patienttest SET result = '" + dgvData.Rows(i).Cells(3).Value & "', notes = '" + dgvData.Rows(i).Cells(6).Value & "' WHERE sno = '" + dgvData.Rows(i).Cells(8).Value & "'"
-                cmd = New SqlCommand(str, cn)
-                openconnection()
-                da.InsertCommand = cmd
-                da.InsertCommand.ExecuteNonQuery()
-            Next
-            closeconnection()
-            '------------------------------------------------------------------------------------------------------
-            Dim r As Integer
-            If chk_paid.Checked = True Then
-                r = 1
-            Else
-                r = 0
+            If TextBox1.Text = "" Then
+                Warn("Please search for a patient first.")
+                Return
             End If
-            st = "UPDATE tbl_addpatient set status=" & 1 & ",paidstatus=" & r & " where opd=" & TextBox1.Text & ""
-            cmd = New SqlCommand(st, cn)
-            openconnection()
-            da.UpdateCommand = cmd
-            da.UpdateCommand.ExecuteNonQuery()
-            MessageBox.Show("Report Saved Successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
-            closeconnection()
-            '-------------------------------------------------------------------------------------------------------------------
-            If MessageBox.Show("Do you want to take a Print?", "Print Document", MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes Then
-                If r = 1 Then
-                    print()
-                Else
-                    MessageBox.Show("Patient not paid the full Amount, Kindly Pay before take a Print", "Not Paid")
-                End If
-            Else
-                'Do nothing
-            End If
+            dgvData.EndEdit()
+            Dim opd As Long = CLng(TextBox1.Text)
+            Dim paid As Boolean = chk_paid.Checked
+            InTransaction(
+                Sub(tx)
+                    For Each row As DataGridViewRow In dgvData.Rows
+                        tx.Execute("UPDATE tbl_patienttest SET result=@p0, notes=@p1 WHERE sno=@p2",
+                                   Convert.ToString(row.Cells(3).Value), Convert.ToString(row.Cells(6).Value), row.Cells(8).Value)
+                    Next
+                    tx.Execute("UPDATE tbl_addpatient SET status=1, paidstatus=@p0 WHERE opd=@p1", If(paid, 1, 0), opd)
+                End Sub)
+            Inform("Report saved.")
+            If Confirm("Do you want to print the report?", "Print Document") Then PrintIfPaid(opd)
             clear()
-            frm_pendreport.btn_search.PerformClick()
+            If frm_pendreport.Created Then frm_pendreport.LoadList()
         Catch ex As Exception
-            MessageBox.Show(ex.Message, "Error")
+            ShowError(ex)
         End Try
     End Sub
-    Sub clear()
-        TextBox1.Text = ""
-        TextBox2.Text = ""
-        TextBox3.Text = ""
-        ComboBox1.Text = ""
-        ComboBox2.Text = ""
-        ComboBox3.Text = ""
-        TextBox4.Text = ""
-        TextBox5.Text = ""
-        TextBox6.Text = ""
-        txt_balamt.Text = "0.00"
-        txt_discount.Text = "0.00"
-        txt_receivedamt.Text = "0.00"
-        lbl_advance.Text = "0.00"
-        lbl_netamt.Text = "0.00"
-        lbl_totalcost.Text = "0.00"
-        dgvData.Rows.Clear()
-        chk_paid.Checked = False
-        txt_id.Text = ""
-    End Sub
-    Sub print()
-        Try
-            openconnection()
-            Cursor = Cursors.WaitCursor
-            Dim rept As New Report1  'The report you created.
-            Dim cmd, cmd1 As New SqlCommand()
-            Dim DA, DA1 As New SqlDataAdapter()
-            Dim DS As New DataSet 'The DataSet you created.
-            cmd.Connection = cn
-            cmd1.Connection = cn
-            cmd.CommandText = "SELECT tbl_addpatient.date, tbl_addpatient.opd, tbl_addpatient.refby, tbl_addpatient.patientname, tbl_addpatient.age, tbl_addpatient.gender,  tbl_patienttest.testname, tbl_patienttest.category, tbl_patienttest.unit, tbl_patienttest.normalrange,tbl_patienttest.result,tbl_patienttest.notes, tbl_patienttest.opd FROM tbl_addpatient INNER JOIN tbl_patienttest ON tbl_addpatient.opd = tbl_patienttest.opd  where tbl_patienttest.opd = " & TextBox1.Text & ""
-            cmd1.CommandText = "SELECT * from tbl_company"
-            cmd.CommandType = CommandType.Text
-            cmd1.CommandType = CommandType.Text
-            DA.SelectCommand = cmd
-            DA1.SelectCommand = cmd1
-            DA.Fill(DS, "tbl_addpatient")
-            DA.Fill(DS, "tbl_patienttest")
-            DA1.Fill(DS, "tbl_company")
-            rept.SetDataSource(DS)
-            frm_CrystalResult.CR_RPT_VIEW.ReportSource = rept
-            frm_CrystalResult.ShowDialog()
-            closeconnection()
-        Catch ex As Exception
-            MessageBox.Show(ex.ToString) 'ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error
-        End Try
-        clear()
 
+    Private Sub PrintIfPaid(opd As Long)
+        Dim paid As Object = Scalar("SELECT paidstatus FROM tbl_addpatient WHERE opd=@p0", opd)
+        If paid Is Nothing Then
+            Warn("No record found for OPD No " & opd & ".", "Not Found")
+        ElseIf Convert.ToInt32(paid) = 1 Then
+            PrintResult(opd)
+        Else
+            Warn("The patient has not paid the full amount. Mark the bill as paid before printing.", "Not Paid")
+        End If
     End Sub
 
     Private Sub btn_reprint_Click(sender As Object, e As EventArgs) Handles btn_reprint.Click
-        Dim id As String = InputBox("Enter the OPD No for Reprint")
-        txt_id.Text = id
-        If id = "" Then
-            Exit Sub
-        Else
-            If MessageBox.Show("Are you sure want to Reprint", "Confirm Reprint", MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes Then
-                Try
-                    openconnection()
-                    Dim cmt As New SqlCommand("Select * from tbl_addpatient where opd=@opd and paidstatus=@statu", cn)
-
-                    cmt.Parameters.AddWithValue("@opd", id)
-                    cmt.Parameters.AddWithValue("@statu", 1)
-
-                    Dim dap As New SqlDataAdapter(cmt)
-                    Dim table As New DataTable()
-                    dap.Fill(table)
-                    If table.Rows.Count() <= 0 Then
-                        MessageBox.Show("Patient not paid the full Amount, Kindly Pay before take a Print", "Not Paid", MessageBoxButtons.OK, MessageBoxIcon.Asterisk)
-                    Else
-                        Cursor = Cursors.WaitCursor
-                        Dim rept As New Report1  'The report you created.
-                        Dim cmd, cmd1 As New SqlCommand()
-                        Dim DA, DA1 As New SqlDataAdapter()
-                        Dim DS As New DataSet 'The DataSet you created.
-                        cmd.Connection = cn
-                        cmd1.Connection = cn
-                        cmd.CommandText = "SELECT tbl_addpatient.date, tbl_addpatient.opd, tbl_addpatient.refby, tbl_addpatient.patientname, tbl_addpatient.age, tbl_addpatient.gender,  tbl_patienttest.testname, tbl_patienttest.category, tbl_patienttest.unit, tbl_patienttest.normalrange,tbl_patienttest.result,tbl_patienttest.notes, tbl_patienttest.opd FROM tbl_addpatient INNER JOIN tbl_patienttest ON tbl_addpatient.opd = tbl_patienttest.opd  where tbl_patienttest.opd = " & id & ""
-                        cmd1.CommandText = "SELECT * from tbl_company"
-                        cmd.CommandType = CommandType.Text
-                        cmd1.CommandType = CommandType.Text
-                        DA.SelectCommand = cmd
-                        DA1.SelectCommand = cmd1
-                        DA.Fill(DS, "tbl_addpatient")
-                        DA.Fill(DS, "tbl_patienttest")
-                        DA1.Fill(DS, "tbl_company")
-                        rept.SetDataSource(DS)
-                        frm_CrystalResult.CR_RPT_VIEW.ReportSource = rept
-                        frm_CrystalResult.ShowDialog()
-                        closeconnection()
-                    End If
-                Catch ex As Exception
-                    MessageBox.Show(ex.ToString) 'ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error
-                End Try
-            End If
-            clear()
-        End If
+        Try
+            Dim opd As Long = AskOpd("Enter the OPD No for Reprint")
+            If opd > 0 Then PrintIfPaid(opd)
+        Catch ex As Exception
+            ShowError(ex)
+        End Try
     End Sub
 
     Private Sub btn_delete_Click(sender As Object, e As EventArgs) Handles btn_delete.Click
         Try
-            Dim id As String = InputBox("Enter the OPD No to Delete")
-            If id = "" Then
-                Exit Sub
-            Else
-                If MessageBox.Show("Are you sure want to delete", "Confirm Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Question) = Windows.Forms.DialogResult.Yes Then
-                    str = "delete from tbl_addpatient where opd=" & id & ""
-                    cmd = New SqlCommand(str, cn)
-                    openconnection()
-                    da.DeleteCommand = cmd
-                    da.DeleteCommand.ExecuteNonQuery()
-                    closeconnection()
-                    '-------------------------------------
-                    str = "delete from tbl_patienttest where opd=" & id & ""
-                    cmd = New SqlCommand(str, cn)
-                    openconnection()
-                    da.DeleteCommand = cmd
-                    da.DeleteCommand.ExecuteNonQuery()
-                    closeconnection()
-                    '--------------------------------------------------
-                    MessageBox.Show("Record Deleted Successfully", "Deleted", MessageBoxButtons.OK, MessageBoxIcon.Information)
-                End If
-                clear()
+            Dim opd As Long = AskOpd("Enter the OPD No to Delete")
+            If opd = 0 OrElse Not Confirm("Are you sure you want to delete OPD No " & opd & "?", "Confirm Delete") Then Return
+            If Execute("DELETE FROM tbl_addpatient WHERE opd=@p0", opd) = 0 Then
+                Warn("No record found for OPD No " & opd & ".", "Not Found")
+                Return
             End If
-
+            Inform("Record deleted.", "Deleted")
+            If TextBox1.Text = opd.ToString() Then clear()
         Catch ex As Exception
-            clear()
-            MessageBox.Show(ex.Message)
+            ShowError(ex)
         End Try
-
     End Sub
 
-    Private Sub btn_search_Click(sender As Object, e As EventArgs) Handles btn_search.Click
-        Try
-            openconnection()
-            str = "SELECT * FROM tbl_addpatient WHERE opd=" & TextBox1.Text & " "
-            cmd = New SqlCommand(str, cn)
-            dr = cmd.ExecuteReader
-            While dr.Read
-                DTP1.Value = dr.GetString("0")
-                TextBox2.Text = dr.GetString("4")
-                TextBox3.Text = dr.GetInt32("5").ToString
-                ComboBox1.Text = dr.GetString("6")
-                ComboBox2.Text = dr.GetString("2")
-                ComboBox3.Text = dr.GetString("3")
-                TextBox4.Text = dr.GetString("7")
-                TextBox5.Text = dr.GetString("8")
-                TextBox6.Text = dr.GetString("9")
-                lbl_totalcost.Text = dr.GetDecimal("11").ToString("0.00")
-                txt_discount.Text = dr.GetDecimal("12").ToString("0.00")
-                lbl_advance.Text = dr.GetDecimal("13").ToString("0.00")
-                lbl_netamt.Text = dr.GetDecimal("14").ToString("0.00")
-
-            End While
-            dr.Close()
-            closeconnection()
-        Catch ex As Exception
-            MessageBox.Show(ex.Message)
-        End Try
-        '-------------------------------------------------------------------------------------------
-        '-------------------------------------------------------------------------------------------
-        Try
-            dgvData.Rows.Clear()
-            Dim sda As New SqlDataAdapter("select * from tbl_patienttest where opd =" & TextBox1.Text & "", cn)
-            Dim dt As New DataTable
-            sda.Fill(dt)
-            For Each item As DataRow In dt.Rows
-                Dim n As Integer = dgvData.Rows.Add()
-                dgvData.Rows(n).Cells(1).Value = item("category").ToString()
-                dgvData.Rows(n).Cells(2).Value = item("testname").ToString()
-                dgvData.Rows(n).Cells(4).Value = item("unit").ToString()
-                dgvData.Rows(n).Cells(5).Value = item("normalrange").ToString()
-                dgvData.Rows(n).Cells(7).Value = item("cost").ToString()
-                dgvData.Rows(n).Cells(3).Value = item("result").ToString()
-                dgvData.Rows(n).Cells(6).Value = item("notes").ToString()
-                dgvData.Rows(n).Cells(8).Value = item("sno").ToString()
-            Next
-            dgvData.Columns(8).Visible = False
-            closeconnection()
-        Catch ex As Exception
-            MessageBox.Show(ex.Message)
-        End Try
-        secure()
-    End Sub
-    Sub secure()
-        dgvData.Columns(0).ReadOnly = True
-        dgvData.Columns(1).ReadOnly = True
-        dgvData.Columns(2).ReadOnly = True
-        dgvData.Columns(3).ReadOnly = False
-        dgvData.Columns(4).ReadOnly = True
-        dgvData.Columns(5).ReadOnly = True
-        dgvData.Columns(6).ReadOnly = False
-        dgvData.Columns(7).ReadOnly = True
-    End Sub
-
+    ' The visible "SEARCH" button.
     Private Sub btn_update_Click(sender As Object, e As EventArgs) Handles btn_update.Click
-        Dim op As String = InputBox("Enter the OPD No to Search")
-        If op = "" Then
-            Exit Sub
-        Else
-            Try
-                openconnection()
-                str = "SELECT * FROM tbl_addpatient WHERE opd=" & op & " "
-                cmd = New SqlCommand(str, cn)
-                dr = cmd.ExecuteReader
-                While dr.Read
-                    DTP1.Value = dr.GetString("0")
-                    TextBox1.Text = dr.GetInt64("1").ToString
-                    TextBox2.Text = dr.GetString("4")
-                    TextBox3.Text = dr.GetInt32("5").ToString
-                    ComboBox1.Text = dr.GetString("6")
-                    ComboBox2.Text = dr.GetString("2")
-                    ComboBox3.Text = dr.GetString("3")
-                    TextBox4.Text = dr.GetString("7")
-                    TextBox5.Text = dr.GetString("8")
-                    TextBox6.Text = dr.GetString("9")
-                    lbl_totalcost.Text = dr.GetDecimal("11").ToString("0.00")
-                    txt_discount.Text = dr.GetDecimal("12").ToString("0.00")
-                    lbl_advance.Text = dr.GetDecimal("13").ToString("0.00")
-                    lbl_netamt.Text = dr.GetDecimal("14").ToString("0.00")
-                    rt = dr.GetInt32("16").ToString
-                End While
-                dr.Close()
-                If rt = 1 Then
-                    chk_paid.Checked = True
-                Else
-                    chk_paid.Checked = False
-                End If
-                closeconnection()
-            Catch ex As Exception
-                MessageBox.Show(ex.Message)
-            End Try
-            '-------------------------------------------------------------------------------------------
-            '-------------------------------------------------------------------------------------------
-            Try
-                dgvData.Rows.Clear()
-                Dim sda As New SqlDataAdapter("select * from tbl_patienttest where opd =" & op & "", cn)
-                Dim dt As New DataTable
-                sda.Fill(dt)
-                For Each item As DataRow In dt.Rows
-                    Dim n As Integer = dgvData.Rows.Add()
-                    dgvData.Rows(n).Cells(1).Value = item("category").ToString()
-                    dgvData.Rows(n).Cells(2).Value = item("testname").ToString()
-                    dgvData.Rows(n).Cells(4).Value = item("unit").ToString()
-                    dgvData.Rows(n).Cells(5).Value = item("normalrange").ToString()
-                    dgvData.Rows(n).Cells(7).Value = item("cost").ToString()
-                    dgvData.Rows(n).Cells(3).Value = item("result").ToString()
-                    dgvData.Rows(n).Cells(6).Value = item("notes").ToString()
-                    dgvData.Rows(n).Cells(8).Value = item("sno").ToString()
-                Next
-                dgvData.Columns(8).Visible = False
-                closeconnection()
-            Catch ex As Exception
-                MessageBox.Show(ex.Message)
-            End Try
-            secure()
-        End If
+        Dim opd As Long = AskOpd("Enter the OPD No to Search")
+        If opd > 0 Then LoadPatient(opd)
     End Sub
 
-    Private Sub btn_clr_Click(sender As Object, e As EventArgs) Handles btn_clr.Click
+    Private Sub btn_cancel_Click(sender As Object, e As EventArgs) Handles btn_cancel.Click, btn_clr.Click
         clear()
     End Sub
+
+    Private Sub clear()
+        For Each c As Control In New Control() {TextBox1, TextBox2, TextBox3, ComboBox1, ComboBox2, ComboBox3, TextBox4, TextBox5, TextBox6}
+            c.Text = ""
+        Next
+        lbl_totalcost.Text = "0.00"
+        txt_discount.Text = "0.00"
+        lbl_advance.Text = "0.00"
+        lbl_netamt.Text = "0.00"
+        txt_receivedamt.Text = "0.00"
+        txt_balamt.Text = "0.00"
+        chk_paid.Checked = False
+        dgvData.Rows.Clear()
+    End Sub
+
 End Class

@@ -1,0 +1,24 @@
+# Visual Studio and build output
+.vs/
+*.user
+*.suo
+bin/
+obj/
+packages/
+Tubbal/Installer/Output/
+
+# Databases and backups (can hold patient data)
+*.bak
+*.db
+*.db-wal
+*.db-shm
+*.mdf
+*.ldf
+sqlcon.dat
+Tubbal/Database Backup/
+
+# Exported bills and reports, videos, unused images
+*.pdf
+*.mp4
+*.srt
+Tubbal/Tubbal/Resources/Tubbal-Dashboard.png

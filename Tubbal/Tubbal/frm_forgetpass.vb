@@ -1,36 +1,25 @@
-﻿Imports System.Data.SqlClient
-Imports System.Data
-Public Class frm_forgetpass
-    Dim str, pass As String
+﻿Public Class frm_forgetpass
+
     Private Sub btn_getpass_Click(sender As Object, e As EventArgs) Handles btn_getpass.Click
-        Dim Strdate As String
-        Strdate = Format(DateTimePicker1.Value, "dd/MM/yyyy")
-
-        openconnection()
-        Dim cmd As New SqlCommand("Select * from tbl_user where username=@username and dob=@dob", cn)
-
-        cmd.Parameters.Add("@username", SqlDbType.VarChar).Value = TextBox1.Text
-        cmd.Parameters.Add("@dob", SqlDbType.VarChar).Value = Strdate
-
-        Dim da As New SqlDataAdapter(cmd)
-        Dim table As New DataTable()
-        da.Fill(table)
-        If table.Rows.Count() <= 0 Then
-            MsgBox("Given information is incorrect", MsgBoxStyle.Critical, "Incorrect")
-        Else
-
-            str = "select * from tbl_user"
-            Dim cmd1 As New SqlCommand
-            cmd1 = New SqlCommand(Str, cn)
-            Dim reader As SqlDataReader = cmd.ExecuteReader
-            While reader.Read()
-                pass += reader(1)
-            End While
-            MsgBox("Your Password is   " & pass)
-            reader.Close()
-            pass = ""
-            TextBox1.Text = ""
-        End If
-        closeconnection()
+        Try
+            Dim dt As DataTable = Query("SELECT username FROM tbl_user WHERE username=@p0 AND dob=@p1", TextBox1.Text.Trim(), ToDbDate(DateTimePicker1.Value))
+            If dt.Rows.Count = 0 Then
+                MessageBox.Show("Given information is incorrect.", "Incorrect", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                Return
+            End If
+            Using f As New frm_setup(dt.Rows(0)(0).ToString())
+                If f.ShowDialog(Me) = DialogResult.OK Then
+                    Inform("Your password has been changed. You can log in now.")
+                    Me.Close()
+                End If
+            End Using
+        Catch ex As Exception
+            ShowError(ex)
+        End Try
     End Sub
+
+    Private Sub frm_forgetpass_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.Icon = AppIcon()
+    End Sub
+
 End Class
