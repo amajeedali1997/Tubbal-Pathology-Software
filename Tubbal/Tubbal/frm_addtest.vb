@@ -1,9 +1,4 @@
-﻿Imports System.Data.SqlClient
-Public Class frm_addtest
-    Dim cmd As New SqlCommand
-    Dim da As New SqlDataAdapter
-    Dim str As String
-    Dim dr As SqlDataReader
+﻿Public Class frm_addtest
     Public MoveForm As Boolean
     Public MoveForm_MousePosition As Point
 
@@ -36,8 +31,15 @@ Public Class frm_addtest
         End If
 
     End Sub
+
     Private Sub btn_addDoctor_Click(sender As Object, e As EventArgs) Handles btn_addDoctor.Click
-        frm_addtestgroup.Show()
+        Using f As New frm_addtestgroup()
+            StyleTables(f)
+            f.ShowDialog()
+        End Using
+        Dim chosen As String = ComboBox1.Text
+        FillCombo(ComboBox1, GroupNames())
+        ComboBox1.Text = chosen
     End Sub
 
     Private Sub btn_exit_Click(sender As Object, e As EventArgs) Handles btn_exit.Click
@@ -45,201 +47,101 @@ Public Class frm_addtest
     End Sub
 
     Private Sub frm_addtest_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        autogen()
-        addcombo()
-        dgv()
-        clear()
-        btn_delete.Enabled = False
-        btn_update.Enabled = False
-        btn_save.Enabled = True
+        Me.Icon = AppIcon()
+        ComboBox1.DropDownStyle = ComboBoxStyle.DropDownList
+        dgvData.AllowUserToAddRows = False
+        dgvData.ReadOnly = True
+        Reload()
     End Sub
 
-    Private Sub btn_save_Click(sender As Object, e As EventArgs) Handles btn_save.Click
-        Try
-            openconnection()
-            str = "insert into tbl_addtest values('" & TextBox1.Text & "'," & TextBox2.Text & ",'" & ComboBox1.Text & "','" & TextBox3.Text & "','" & TextBox4.Text & "','" & TextBox5.Text & "')"
-            cmd = New SqlCommand(str, cn)
-            da.InsertCommand = cmd
-            da.InsertCommand.ExecuteNonQuery()
-            MessageBox.Show("Test Added Successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
-            closeconnection()
-            autogen()
-            addcombo()
-            dgv()
-            clear()
-        Catch ex As Exception
-            MessageBox.Show(ex.ToString)
-        End Try
-
+    Private Sub btn_refresh_Click(sender As Object, e As EventArgs) Handles btn_refresh.Click
+        Reload()
     End Sub
 
-    Private Sub btn_update_Click(sender As Object, e As EventArgs) Handles btn_update.Click
+    Private Sub Reload()
         Try
-            openconnection()
-            str = "Update tbl_addtest SET testname='" & TextBox1.Text & "' ,testgroup='" & ComboBox1.Text & "',unit='" & TextBox3.Text & "',cost='" & TextBox4.Text & "',normalrange='" & TextBox5.Text & "' where serialno=" & TextBox2.Text & ""
-            cmd = New SqlCommand(str, cn)
-            da.UpdateCommand = cmd
-            da.UpdateCommand.ExecuteNonQuery()
-            MessageBox.Show("Test Updated Successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
-            closeconnection()
-            autogen()
-            addcombo()
-            dgv()
-            clear()
+            FillCombo(ComboBox1, GroupNames())
+            dgvData.Rows.Clear()
+            For Each row As DataRow In Query("SELECT testname, serialno, testgroup, unit, cost, normalrange FROM tbl_addtest ORDER BY testgroup, serialno").Rows
+                dgvData.Rows.Add(row(0), row(1), row(2), row(3), Money(row(4)), row(5))
+            Next
+            TextBox2.Text = Scalar("SELECT COALESCE(MAX(serialno),0)+1 FROM tbl_addtest").ToString()
+            TextBox1.Text = ""
+            ComboBox1.SelectedIndex = -1
+            TextBox3.Text = ""
+            TextBox4.Text = ""
+            TextBox5.Text = ""
             btn_delete.Enabled = False
             btn_update.Enabled = False
             btn_save.Enabled = True
         Catch ex As Exception
-            MessageBox.Show(ex.ToString)
+            ShowError(ex)
+        End Try
+    End Sub
+
+    Private Function IsValid() As Boolean
+        Dim cost As Decimal
+        If TextBox1.Text.Trim() = "" OrElse ComboBox1.Text = "" Then
+            Warn("Please enter the test name and choose a group.")
+            Return False
+        End If
+        If Not TryAmount(TextBox4.Text, cost) Then
+            Warn("Please enter the cost as a number.")
+            Return False
+        End If
+        Return True
+    End Function
+
+    Private Sub btn_save_Click(sender As Object, e As EventArgs) Handles btn_save.Click
+        If Not IsValid() Then Return
+        Try
+            Execute("INSERT INTO tbl_addtest(testname, testgroup, unit, cost, normalrange) VALUES(@p0,@p1,@p2,@p3,@p4)",
+                    TextBox1.Text.Trim(), ComboBox1.Text, TextBox3.Text.Trim(), Amount(TextBox4.Text), TextBox5.Text.Trim())
+            Inform("Test added.")
+            Reload()
+        Catch ex As Exception
+            ShowError(ex)
+        End Try
+    End Sub
+
+    Private Sub btn_update_Click(sender As Object, e As EventArgs) Handles btn_update.Click
+        If Not IsValid() Then Return
+        Try
+            Execute("UPDATE tbl_addtest SET testname=@p0, testgroup=@p1, unit=@p2, cost=@p3, normalrange=@p4 WHERE serialno=@p5",
+                    TextBox1.Text.Trim(), ComboBox1.Text, TextBox3.Text.Trim(), Amount(TextBox4.Text), TextBox5.Text.Trim(), CLng(TextBox2.Text))
+            Inform("Test updated.")
+            Reload()
+        Catch ex As Exception
+            ShowError(ex)
         End Try
     End Sub
 
     Private Sub btn_delete_Click(sender As Object, e As EventArgs) Handles btn_delete.Click
+        If Not Confirm("Do you really want to delete this test?", "Delete") Then Return
         Try
-            If TextBox1.Text = "" Then
-                MessageBox.Show("Select the Data First", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            Else
-                If MessageBox.Show("Do you really want to Delete this Record?", "Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) = DialogResult.Yes Then
-                    openconnection()
-                    str = "delete from tbl_addtest where serialno = " & TextBox2.Text & " "
-                    cmd = New SqlCommand(str, cn)
-                    da.DeleteCommand = cmd
-                    da.DeleteCommand.ExecuteNonQuery()
-                    closeconnection()
-                    autogen()
-                    addcombo()
-                    dgv()
-                    clear()
-                    btn_delete.Enabled = False
-                    btn_update.Enabled = False
-                    btn_save.Enabled = True
-                End If
-            End If
+            Execute("DELETE FROM tbl_addtest WHERE serialno=@p0", CLng(TextBox2.Text))
+            Reload()
         Catch ex As Exception
-            MessageBox.Show(ex.ToString)
+            ShowError(ex)
         End Try
     End Sub
 
-    Private Sub autogen()
-        Try
-            openconnection()
-            Dim number As Integer
-            cmd = New SqlCommand("Select Max(serialno) from tbl_addtest", cn)
-
-            If IsDBNull(cmd.ExecuteScalar) Then
-                number = 1
-                TextBox2.Text = number
-            Else
-                number = cmd.ExecuteScalar + 1
-                TextBox2.Text = number
-            End If
-            closeconnection()
-        Catch ex As Exception
-            MessageBox.Show(ex.Message)
-        End Try
-        
-    End Sub
-    Private Sub addcombo()
-
-        Dim name As String
-        Try
-            ComboBox1.Refresh()
-            ComboBox1.Items.Clear()
-            openconnection()
-            str = "select * from tbl_addgroup"
-            cmd = New SqlCommand(str, cn)
-            dr = cmd.ExecuteReader
-            While dr.Read
-                name = dr.GetString("0")
-                ComboBox1.Items.Add(name)
-            End While
-
-        Catch ex As Exception
-            MsgBox(ex.ToString)
-        End Try
-
-        closeconnection()
-    End Sub
-
-    Private Sub dgv()
-        Try
-           
-            dgvData.Rows.Clear()
-            Dim b As Integer
-            Dim e As Double
-            Dim a, c, d, f As String
-            openconnection()
-            str = "select * from tbl_addtest"
-            cmd = New SqlCommand(str, cn)
-            dr = cmd.ExecuteReader
-            While dr.Read
-                a = dr.GetString("0")
-                b = dr.GetInt64("1")
-                c = dr.GetString("2")
-                d = dr.GetString("3")
-                e = dr.GetDecimal("4").ToString
-                f = dr.GetString("5")
-                dgvData.Rows.Add(a, b, c, d, e, f)
-            End While
-            dr.Close()
-            With dgvData
-                .AlternatingRowsDefaultCellStyle.BackColor = Color.AliceBlue
-                ' Adjust Header Styles
-                With .ColumnHeadersDefaultCellStyle
-                    .BackColor = Color.Navy
-                    .ForeColor = Color.Black ' Color.White
-                    .Font = New Font("Tahoma", 9, FontStyle.Bold)
-                End With
-            End With
-            closeconnection()
-        Catch ex As Exception
-            MessageBox.Show(ex.ToString)
-        End Try
-    End Sub
-
-    Private Sub ComboBox1_Click(sender As Object, e As EventArgs) Handles ComboBox1.Click
-        addcombo()
+    Private Sub TextBox4_KeyPress(sender As Object, e As KeyPressEventArgs) Handles TextBox4.KeyPress
+        DigitsOnly(sender, e, True)
     End Sub
 
     Private Sub dgvData_CellMouseClick(sender As Object, e As DataGridViewCellMouseEventArgs) Handles dgvData.CellMouseClick
-        Try
-            Dim iRow As Integer
-            iRow = dgvData.CurrentRow.Index
-            TextBox1.Text = "" & dgvData.Item(0, iRow).Value
-            TextBox2.Text = "" & dgvData.Item(1, iRow).Value
-            ComboBox1.Text = "" & dgvData.Item(2, iRow).Value
-            TextBox3.Text = "" & dgvData.Item(3, iRow).Value
-            TextBox4.Text = "" & dgvData.Item(4, iRow).Value
-            TextBox5.Text = "" & dgvData.Item(5, iRow).Value
-            btn_delete.Enabled = True
-            btn_update.Enabled = True
-            btn_save.Enabled = False
-        Catch ex As Exception
-            MessageBox.Show(ex.Message)
-        End Try
-       
+        If e.RowIndex < 0 Then Return
+        Dim cells As DataGridViewCellCollection = dgvData.Rows(e.RowIndex).Cells
+        TextBox1.Text = cells(0).Value.ToString()
+        TextBox2.Text = cells(1).Value.ToString()
+        ComboBox1.Text = cells(2).Value.ToString()
+        TextBox3.Text = cells(3).Value.ToString()
+        TextBox4.Text = cells(4).Value.ToString()
+        TextBox5.Text = cells(5).Value.ToString()
+        btn_delete.Enabled = True
+        btn_update.Enabled = True
+        btn_save.Enabled = False
     End Sub
 
-
-    Private Sub clear()
-        TextBox1.Text = ""
-        ComboBox1.Text = ""
-        TextBox3.Text = ""
-        TextBox4.Text = ""
-        TextBox5.Text = ""
-    End Sub
-
-    Private Sub btn_refresh_Click(sender As Object, e As EventArgs) Handles btn_refresh.Click
-        autogen()
-        addcombo()
-        dgv()
-        clear()
-        btn_delete.Enabled = False
-        btn_update.Enabled = False
-        btn_save.Enabled = True
-    End Sub
-
-    Private Sub dgvData_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles dgvData.CellContentClick
-
-    End Sub
 End Class

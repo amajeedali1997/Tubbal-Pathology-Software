@@ -58,7 +58,7 @@ Partial Class frm_commission
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Tahoma", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label1.ForeColor = System.Drawing.Color.DimGray
-        Me.Label1.Location = New System.Drawing.Point(92, 32)
+        Me.Label1.Location = New System.Drawing.Point(92, 22)
         Me.Label1.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(229, 23)
@@ -68,10 +68,10 @@ Partial Class frm_commission
         'PictureBox1
         '
         Me.PictureBox1.Image = CType(resources.GetObject("PictureBox1.Image"), System.Drawing.Image)
-        Me.PictureBox1.Location = New System.Drawing.Point(13, 13)
+        Me.PictureBox1.Location = New System.Drawing.Point(28, 9)
         Me.PictureBox1.Margin = New System.Windows.Forms.Padding(4)
         Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(71, 68)
+        Me.PictureBox1.Size = New System.Drawing.Size(53, 49)
         Me.PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
         Me.PictureBox1.TabIndex = 4
         Me.PictureBox1.TabStop = False
@@ -81,16 +81,16 @@ Partial Class frm_commission
         Me.ComboBox2.BackColor = System.Drawing.SystemColors.Control
         Me.ComboBox2.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ComboBox2.FormattingEnabled = True
-        Me.ComboBox2.Location = New System.Drawing.Point(96, 122)
+        Me.ComboBox2.Location = New System.Drawing.Point(28, 107)
         Me.ComboBox2.Name = "ComboBox2"
-        Me.ComboBox2.Size = New System.Drawing.Size(184, 24)
+        Me.ComboBox2.Size = New System.Drawing.Size(240, 26)
         Me.ComboBox2.TabIndex = 12
         '
         'Label7
         '
         Me.Label7.AutoSize = True
         Me.Label7.Font = New System.Drawing.Font("Tahoma", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label7.Location = New System.Drawing.Point(92, 99)
+        Me.Label7.Location = New System.Drawing.Point(25, 84)
         Me.Label7.Margin = New System.Windows.Forms.Padding(5, 0, 5, 0)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(102, 19)
@@ -119,14 +119,14 @@ Partial Class frm_commission
         Me.btn_ok.IconVisible = True
         Me.btn_ok.IconZoom = 90.0R
         Me.btn_ok.IsTab = False
-        Me.btn_ok.Location = New System.Drawing.Point(699, 112)
+        Me.btn_ok.Location = New System.Drawing.Point(834, 99)
         Me.btn_ok.Margin = New System.Windows.Forms.Padding(4)
         Me.btn_ok.Name = "btn_ok"
         Me.btn_ok.Normalcolor = System.Drawing.Color.FromArgb(CType(CType(128, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.btn_ok.OnHovercolor = System.Drawing.Color.FromArgb(CType(CType(36, Byte), Integer), CType(CType(129, Byte), Integer), CType(CType(77, Byte), Integer))
         Me.btn_ok.OnHoverTextColor = System.Drawing.Color.White
         Me.btn_ok.selected = False
-        Me.btn_ok.Size = New System.Drawing.Size(104, 43)
+        Me.btn_ok.Size = New System.Drawing.Size(144, 40)
         Me.btn_ok.TabIndex = 17
         Me.btn_ok.Text = "OK"
         Me.btn_ok.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
@@ -138,17 +138,17 @@ Partial Class frm_commission
         Me.dtpDateTo.CustomFormat = "dd/MM/yyyy"
         Me.dtpDateTo.Font = New System.Drawing.Font("Tahoma", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.dtpDateTo.Format = System.Windows.Forms.DateTimePickerFormat.Custom
-        Me.dtpDateTo.Location = New System.Drawing.Point(571, 118)
+        Me.dtpDateTo.Location = New System.Drawing.Point(546, 107)
         Me.dtpDateTo.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.dtpDateTo.Name = "dtpDateTo"
-        Me.dtpDateTo.Size = New System.Drawing.Size(119, 26)
+        Me.dtpDateTo.Size = New System.Drawing.Size(130, 26)
         Me.dtpDateTo.TabIndex = 15
         '
         'Label2
         '
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Tahoma", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(567, 99)
+        Me.Label2.Location = New System.Drawing.Point(543, 84)
         Me.Label2.Margin = New System.Windows.Forms.Padding(5, 0, 5, 0)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(28, 19)
@@ -161,10 +161,10 @@ Partial Class frm_commission
         Me.dtpDateFrom.CustomFormat = "dd/MM/yyyy"
         Me.dtpDateFrom.Font = New System.Drawing.Font("Tahoma", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.dtpDateFrom.Format = System.Windows.Forms.DateTimePickerFormat.Custom
-        Me.dtpDateFrom.Location = New System.Drawing.Point(424, 119)
+        Me.dtpDateFrom.Location = New System.Drawing.Point(400, 107)
         Me.dtpDateFrom.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.dtpDateFrom.Name = "dtpDateFrom"
-        Me.dtpDateFrom.Size = New System.Drawing.Size(119, 26)
+        Me.dtpDateFrom.Size = New System.Drawing.Size(130, 26)
         Me.dtpDateFrom.TabIndex = 16
         Me.dtpDateFrom.Value = New Date(2019, 6, 8, 0, 0, 0, 0)
         '
@@ -172,7 +172,7 @@ Partial Class frm_commission
         '
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Tahoma", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(420, 99)
+        Me.Label3.Location = New System.Drawing.Point(397, 84)
         Me.Label3.Margin = New System.Windows.Forms.Padding(5, 0, 5, 0)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(46, 19)
@@ -183,10 +183,10 @@ Partial Class frm_commission
         '
         Me.TextBox1.BackColor = System.Drawing.SystemColors.Control
         Me.TextBox1.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox1.Location = New System.Drawing.Point(295, 125)
+        Me.TextBox1.Location = New System.Drawing.Point(284, 107)
         Me.TextBox1.Margin = New System.Windows.Forms.Padding(4)
         Me.TextBox1.Name = "TextBox1"
-        Me.TextBox1.Size = New System.Drawing.Size(105, 22)
+        Me.TextBox1.Size = New System.Drawing.Size(100, 26)
         Me.TextBox1.TabIndex = 19
         Me.TextBox1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         '
@@ -194,7 +194,7 @@ Partial Class frm_commission
         '
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Tahoma", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.Location = New System.Drawing.Point(291, 101)
+        Me.Label4.Location = New System.Drawing.Point(281, 84)
         Me.Label4.Margin = New System.Windows.Forms.Padding(5, 0, 5, 0)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(77, 19)
@@ -205,9 +205,9 @@ Partial Class frm_commission
         '
         Me.dgvData.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
         Me.dgvData.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Column1, Me.Column2, Me.Column3, Me.Column4, Me.Column5, Me.Column6, Me.Column7, Me.Column8, Me.Column9})
-        Me.dgvData.Location = New System.Drawing.Point(96, 193)
+        Me.dgvData.Location = New System.Drawing.Point(28, 150)
         Me.dgvData.Name = "dgvData"
-        Me.dgvData.Size = New System.Drawing.Size(842, 362)
+        Me.dgvData.Size = New System.Drawing.Size(1110, 410)
         Me.dgvData.TabIndex = 20
         '
         'Column1
@@ -263,7 +263,7 @@ Partial Class frm_commission
         '
         Me.Label19.AutoSize = True
         Me.Label19.Font = New System.Drawing.Font("Tahoma", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label19.Location = New System.Drawing.Point(830, 566)
+        Me.Label19.Location = New System.Drawing.Point(991, 570)
         Me.Label19.Margin = New System.Windows.Forms.Padding(5, 0, 5, 0)
         Me.Label19.Name = "Label19"
         Me.Label19.Size = New System.Drawing.Size(97, 19)
@@ -275,7 +275,7 @@ Partial Class frm_commission
         Me.lbl_comm.AutoSize = True
         Me.lbl_comm.Font = New System.Drawing.Font("Tahoma", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lbl_comm.ForeColor = System.Drawing.Color.Blue
-        Me.lbl_comm.Location = New System.Drawing.Point(886, 593)
+        Me.lbl_comm.Location = New System.Drawing.Point(991, 596)
         Me.lbl_comm.Margin = New System.Windows.Forms.Padding(5, 0, 5, 0)
         Me.lbl_comm.Name = "lbl_comm"
         Me.lbl_comm.Size = New System.Drawing.Size(41, 19)
@@ -287,7 +287,7 @@ Partial Class frm_commission
         '
         Me.Label18.AutoSize = True
         Me.Label18.Font = New System.Drawing.Font("Tahoma", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label18.Location = New System.Drawing.Point(686, 566)
+        Me.Label18.Location = New System.Drawing.Point(831, 570)
         Me.Label18.Margin = New System.Windows.Forms.Padding(5, 0, 5, 0)
         Me.Label18.Name = "Label18"
         Me.Label18.Size = New System.Drawing.Size(81, 19)
@@ -299,7 +299,7 @@ Partial Class frm_commission
         Me.lbl_totalcost.AutoSize = True
         Me.lbl_totalcost.Font = New System.Drawing.Font("Tahoma", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.lbl_totalcost.ForeColor = System.Drawing.Color.Blue
-        Me.lbl_totalcost.Location = New System.Drawing.Point(725, 593)
+        Me.lbl_totalcost.Location = New System.Drawing.Point(831, 596)
         Me.lbl_totalcost.Margin = New System.Windows.Forms.Padding(5, 0, 5, 0)
         Me.lbl_totalcost.Name = "lbl_totalcost"
         Me.lbl_totalcost.Size = New System.Drawing.Size(41, 19)
@@ -329,14 +329,14 @@ Partial Class frm_commission
         Me.btn_clear.IconVisible = True
         Me.btn_clear.IconZoom = 90.0R
         Me.btn_clear.IsTab = False
-        Me.btn_clear.Location = New System.Drawing.Point(811, 112)
+        Me.btn_clear.Location = New System.Drawing.Point(994, 99)
         Me.btn_clear.Margin = New System.Windows.Forms.Padding(4)
         Me.btn_clear.Name = "btn_clear"
         Me.btn_clear.Normalcolor = System.Drawing.Color.FromArgb(CType(CType(128, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.btn_clear.OnHovercolor = System.Drawing.Color.FromArgb(CType(CType(36, Byte), Integer), CType(CType(129, Byte), Integer), CType(CType(77, Byte), Integer))
         Me.btn_clear.OnHoverTextColor = System.Drawing.Color.White
         Me.btn_clear.selected = False
-        Me.btn_clear.Size = New System.Drawing.Size(104, 43)
+        Me.btn_clear.Size = New System.Drawing.Size(144, 40)
         Me.btn_clear.TabIndex = 25
         Me.btn_clear.Text = "CLEAR"
         Me.btn_clear.TextAlign = System.Drawing.ContentAlignment.MiddleLeft

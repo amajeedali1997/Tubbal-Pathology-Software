@@ -11,7 +11,9 @@
     <AssemblyName>Tubbal</AssemblyName>
     <FileAlignment>512</FileAlignment>
     <MyType>WindowsForms</MyType>
-    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <TargetFrameworkProfile />
+    <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
     <PlatformTarget>x86</PlatformTarget>
@@ -53,59 +55,34 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Bunifu_UI_v1.52">
-      <HintPath>..\..\..\Bunifu_UI_v1.52.dll</HintPath>
-    </Reference>
-    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
+      <HintPath>..\lib\Bunifu_UI_v1.52.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
       <Private>True</Private>
     </Reference>
-    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304">
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="CrystalDecisions.Shared, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304">
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="CrystalDecisions.Windows.Forms, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="FlashControlV71, Version=1.0.3187.32366, Culture=neutral, PublicKeyToken=692fbea5521e1304">
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System">
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Data">
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Deployment">
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Drawing">
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Management">
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Web">
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Web.Services">
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Windows.Forms">
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Xml">
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Core">
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Xml.Linq">
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Data.DataSetExtensions">
-      <Private>True</Private>
-    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FastReport.OpenSource" Version="2027.1.0" />
+    <PackageReference Include="FastReport.OpenSource.Export.PdfSimple" Version="2027.1.0" />
+    <PackageReference Include="System.Data.SQLite.Core" Version="1.0.119" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Reports\Bill.frx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\TestReport.frx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <EmbeddedResource Include="Database\schema.sql" />
+    <EmbeddedResource Include="Database\seed.sql" />
   </ItemGroup>
   <ItemGroup>
     <Import Include="Microsoft.VisualBasic" />
@@ -121,14 +98,6 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="data_pinfo.Designer.vb">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>data_pinfo.xsd</DependentUpon>
-    </Compile>
-    <Compile Include="data_pinfo.vb">
-      <DependentUpon>data_pinfo.xsd</DependentUpon>
-    </Compile>
     <Compile Include="frm_addtest.Designer.vb">
       <DependentUpon>frm_addtest.vb</DependentUpon>
     </Compile>
@@ -163,12 +132,6 @@
       <DependentUpon>frm_company.vb</DependentUpon>
     </Compile>
     <Compile Include="frm_company.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="frm_CrystalResult.Designer.vb">
-      <DependentUpon>frm_CrystalResult.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frm_CrystalResult.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frm_dashboard.Designer.vb">
@@ -214,19 +177,44 @@
     <Compile Include="frm_pendreport.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frm_report.Designer.vb">
-      <DependentUpon>frm_report.vb</DependentUpon>
-    </Compile>
-    <Compile Include="frm_report.vb">
-      <SubType>Form</SubType>
-    </Compile>
     <Compile Include="frm_testreport.Designer.vb">
       <DependentUpon>frm_testreport.vb</DependentUpon>
     </Compile>
     <Compile Include="frm_testreport.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="frm_setup.Designer.vb">
+      <DependentUpon>frm_setup.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frm_setup.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_reportview.Designer.vb">
+      <DependentUpon>frm_reportview.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frm_reportview.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="mdl_con.vb" />
+    <Compile Include="mdl_about.vb" />
+    <Compile Include="mdl_backup.vb" />
+    <Compile Include="frm_settings.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_settings.Designer.vb">
+      <DependentUpon>frm_settings.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frm_contact.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_contact.Designer.vb">
+      <DependentUpon>frm_contact.vb</DependentUpon>
+    </Compile>
+    <Compile Include="mdl_layout.vb" />
+    <Compile Include="mdl_print.vb" />
+    <Compile Include="mdl_security.vb" />
+    <Compile Include="mdl_ui.vb" />
+    <Compile Include="My Project\ApplicationEvents.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>
@@ -241,35 +229,6 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
-    </Compile>
-    <Compile Include="Report1.vb">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Report1.rpt</DependentUpon>
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="RPT2.vb">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>RPT2.rpt</DependentUpon>
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="rpt_dummy.vb">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>rpt_dummy.rpt</DependentUpon>
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="rpt_pinfo.vb">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>rpt_pinfo.rpt</DependentUpon>
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="test.Designer.vb">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>test.xsd</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
@@ -290,9 +249,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frm_company.resx">
       <DependentUpon>frm_company.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="frm_CrystalResult.resx">
-      <DependentUpon>frm_CrystalResult.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frm_dashboard.resx">
       <DependentUpon>frm_dashboard.vb</DependentUpon>
@@ -315,9 +271,6 @@
     <EmbeddedResource Include="frm_pendreport.resx">
       <DependentUpon>frm_pendreport.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frm_report.resx">
-      <DependentUpon>frm_report.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="frm_testreport.resx">
       <DependentUpon>frm_testreport.vb</DependentUpon>
     </EmbeddedResource>
@@ -327,35 +280,8 @@
       <CustomToolNamespace>My.Resources</CustomToolNamespace>
       <SubType>Designer</SubType>
     </EmbeddedResource>
-    <EmbeddedResource Include="Report1.rpt">
-      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>Report1.vb</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="RPT2.rpt">
-      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>RPT2.vb</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="rpt_dummy.rpt">
-      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpt_dummy.vb</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="rpt_pinfo.rpt">
-      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>rpt_pinfo.vb</LastGenOutput>
-    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
-    <None Include="data_pinfo.xsc">
-      <DependentUpon>data_pinfo.xsd</DependentUpon>
-    </None>
-    <None Include="data_pinfo.xsd">
-      <SubType>Designer</SubType>
-      <Generator>MSDataSetGenerator</Generator>
-      <LastGenOutput>data_pinfo.Designer.vb</LastGenOutput>
-    </None>
-    <None Include="data_pinfo.xss">
-      <DependentUpon>data_pinfo.xsd</DependentUpon>
-    </None>
     <None Include="My Project\app.manifest" />
     <None Include="My Project\Application.myapp">
       <Generator>MyApplicationCodeGenerator</Generator>
@@ -367,82 +293,21 @@
       <LastGenOutput>Settings.Designer.vb</LastGenOutput>
     </None>
     <None Include="App.config" />
-    <None Include="test.xsc">
-      <DependentUpon>test.xsd</DependentUpon>
-    </None>
-    <None Include="test.xsd">
-      <SubType>Designer</SubType>
-      <Generator>MSDataSetGenerator</Generator>
-      <LastGenOutput>test.Designer.vb</LastGenOutput>
-    </None>
-    <None Include="test.xss">
-      <DependentUpon>test.xsd</DependentUpon>
-    </None>
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\Company1.png" />
     <None Include="Resources\add-user-3-24.png" />
     <None Include="Resources\login_sidebar.jpg" />
-    <Content Include="tubal.ico" />
+    <None Include="Resources\dash-image.jpg" />
+    <EmbeddedResource Include="frm_settings.resx">
+      <DependentUpon>frm_settings.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="tubal.ico">
+      <LogicalName>Tubbal.AppIcon.ico</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
-  </ItemGroup>
-  <ItemGroup>
-    <COMReference Include="CrystalAnalysisCommLayerLib">
-      <Guid>{3CF3749A-607E-44ED-9D8F-9615756180B0}</Guid>
-      <VersionMajor>1</VersionMajor>
-      <VersionMinor>0</VersionMinor>
-      <Lcid>0</Lcid>
-      <WrapperTool>tlbimp</WrapperTool>
-      <Isolated>False</Isolated>
-      <EmbedInteropTypes>True</EmbedInteropTypes>
-    </COMReference>
-    <COMReference Include="CrystalReportsCommonObjectModelLib">
-      <Guid>{E9705A7B-04D3-4976-AA5E-03FA4C512B80}</Guid>
-      <VersionMajor>1</VersionMajor>
-      <VersionMinor>0</VersionMinor>
-      <Lcid>0</Lcid>
-      <WrapperTool>tlbimp</WrapperTool>
-      <Isolated>False</Isolated>
-      <EmbedInteropTypes>True</EmbedInteropTypes>
-    </COMReference>
-    <COMReference Include="CrystalReportsControllersLib">
-      <Guid>{0852E138-AA97-4981-B770-0668330D3632}</Guid>
-      <VersionMajor>1</VersionMajor>
-      <VersionMinor>0</VersionMinor>
-      <Lcid>0</Lcid>
-      <WrapperTool>tlbimp</WrapperTool>
-      <Isolated>False</Isolated>
-      <EmbedInteropTypes>True</EmbedInteropTypes>
-    </COMReference>
-    <COMReference Include="CrystalReportsDataDefModelLib">
-      <Guid>{291AE024-7ACA-4AF6-800E-F3231271C602}</Guid>
-      <VersionMajor>1</VersionMajor>
-      <VersionMinor>0</VersionMinor>
-      <Lcid>0</Lcid>
-      <WrapperTool>tlbimp</WrapperTool>
-      <Isolated>False</Isolated>
-      <EmbedInteropTypes>True</EmbedInteropTypes>
-    </COMReference>
-    <COMReference Include="CrystalReportsReportDefModelLib">
-      <Guid>{F6B46FE0-271D-4DA7-A891-A3513694F2F7}</Guid>
-      <VersionMajor>1</VersionMajor>
-      <VersionMinor>0</VersionMinor>
-      <Lcid>0</Lcid>
-      <WrapperTool>tlbimp</WrapperTool>
-      <Isolated>False</Isolated>
-      <EmbedInteropTypes>True</EmbedInteropTypes>
-    </COMReference>
-    <COMReference Include="stdole">
-      <Guid>{00020430-0000-0000-C000-000000000046}</Guid>
-      <VersionMajor>2</VersionMajor>
-      <VersionMinor>0</VersionMinor>
-      <Lcid>0</Lcid>
-      <WrapperTool>primary</WrapperTool>
-      <Isolated>False</Isolated>
-      <EmbedInteropTypes>True</EmbedInteropTypes>
-    </COMReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

@@ -1,11 +1,4 @@
-﻿Imports System.Data.SqlClient
-Public Class frm_addtestgroup
-
-    Dim cmd As New SqlCommand
-    Dim da As New SqlDataAdapter
-    Dim str As String
-    Dim dr As SqlDataReader
-
+﻿Public Class frm_addtestgroup
     Public MoveForm As Boolean
     Public MoveForm_MousePosition As Point
     Public Sub MoveForm_MouseDown(sender As Object, e As MouseEventArgs) Handles _
@@ -37,160 +30,101 @@ Public Class frm_addtestgroup
         End If
 
     End Sub
+
     Private Sub btn_exit_Click(sender As Object, e As EventArgs) Handles btn_exit.Click
         Me.Close()
     End Sub
 
+    Private Sub frm_addtestgroup_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.Icon = AppIcon()
+        dgvData.AllowUserToAddRows = False
+        dgvData.ReadOnly = True
+        Reload()
+    End Sub
+
+    Private Sub btn_refresh_Click(sender As Object, e As EventArgs) Handles btn_refresh.Click
+        Reload()
+    End Sub
+
+    Private Sub Reload()
+        Try
+            dgvData.Rows.Clear()
+            For Each row As DataRow In Query("SELECT testgroupname, serialno FROM tbl_addgroup ORDER BY serialno").Rows
+                dgvData.Rows.Add(row(0), row(1))
+            Next
+            TextBox1.Text = ""
+            TextBox2.Text = Scalar("SELECT COALESCE(MAX(serialno),0)+1 FROM tbl_addgroup").ToString()
+            btn_save.Enabled = True
+            btn_delete.Enabled = False
+            btn_update.Enabled = False
+        Catch ex As Exception
+            ShowError(ex)
+        End Try
+    End Sub
+
+    Private Function IsValid(serial As Long) As Boolean
+        If TextBox1.Text.Trim() = "" Then
+            Warn("Please enter the group name.")
+            Return False
+        End If
+        If Convert.ToInt32(Scalar("SELECT COUNT(*) FROM tbl_addgroup WHERE testgroupname=@p0 AND serialno<>@p1", TextBox1.Text.Trim(), serial)) > 0 Then
+            Warn("A group with this name already exists.")
+            Return False
+        End If
+        Return True
+    End Function
 
     Private Sub btn_save_Click(sender As Object, e As EventArgs) Handles btn_save.Click
         Try
-            openconnection()
-            str = "insert into tbl_addgroup values('" & TextBox1.Text & "','" & TextBox2.Text & "')"
-            cmd = New SqlCommand(Str, cn)
-            da.InsertCommand = cmd
-            da.InsertCommand.ExecuteNonQuery()
-            MessageBox.Show("Group Added Successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
-            closeconnection()
-            TextBox1.Text = ""
-            TextBox2.Text = ""
-            autogen()
-            dgv()
+            If Not IsValid(0) Then Return
+            Execute("INSERT INTO tbl_addgroup(testgroupname) VALUES(@p0)", TextBox1.Text.Trim())
+            Inform("Group added.")
+            Reload()
         Catch ex As Exception
-            MessageBox.Show(ex.ToString)
+            ShowError(ex)
         End Try
     End Sub
 
     Private Sub btn_update_Click(sender As Object, e As EventArgs) Handles btn_update.Click
         Try
-            openconnection()
-            str = "Update tbl_addgroup SET testgroupname='" & TextBox1.Text & "' where serialno=" & TextBox2.Text & ""
-            cmd = New SqlCommand(str, cn)
-            da.UpdateCommand = cmd
-            da.UpdateCommand.ExecuteNonQuery()
-            MessageBox.Show("Group Updated Successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information)
-            closeconnection()
-            TextBox1.Text = ""
-            autogen()
-            dgv()
-            btn_save.Enabled = True
-            btn_delete.Enabled = False
-            btn_update.Enabled = False
+            Dim serial As Long = CLng(TextBox2.Text)
+            Dim newName As String = TextBox1.Text.Trim()
+            If Not IsValid(serial) Then Return
+            ' Tests refer to their group by name, so they are renamed together.
+            InTransaction(Sub(tx)
+                              tx.Execute("UPDATE tbl_addtest SET testgroup=@p0 WHERE testgroup=(SELECT testgroupname FROM tbl_addgroup WHERE serialno=@p1)", newName, serial)
+                              tx.Execute("UPDATE tbl_addgroup SET testgroupname=@p0 WHERE serialno=@p1", newName, serial)
+                          End Sub)
+            Inform("Group updated.")
+            Reload()
         Catch ex As Exception
-            MessageBox.Show(ex.ToString)
+            ShowError(ex)
         End Try
     End Sub
 
     Private Sub btn_delete_Click(sender As Object, e As EventArgs) Handles btn_delete.Click
         Try
-            If TextBox1.Text = "" Then
-                MessageBox.Show("Select the Data First", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            Else
-                If MessageBox.Show("Do you really want to Delete this Record?", "Delete", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) = DialogResult.Yes Then
-                    openconnection()
-                    str = "delete from tbl_addgroup where serialno = " & TextBox2.Text & " "
-                    cmd = New SqlCommand(str, cn)
-                    da.DeleteCommand = cmd
-                    da.DeleteCommand.ExecuteNonQuery()
-                    closeconnection()
-                    TextBox1.Text = ""
-                    TextBox2.Text = ""
-                    autogen()
-                    dgv()
-                    btn_save.Enabled = True
-                    btn_delete.Enabled = False
-                    btn_update.Enabled = False
-                End If
+            Dim serial As Long = CLng(TextBox2.Text)
+            Dim tests As Integer = Convert.ToInt32(Scalar("SELECT COUNT(*) FROM tbl_addtest WHERE testgroup=(SELECT testgroupname FROM tbl_addgroup WHERE serialno=@p0)", serial))
+            If tests > 0 Then
+                Warn("This group still has " & tests & " test(s). Move or delete them first.")
+                Return
             End If
+            If Not Confirm("Do you really want to delete this group?", "Delete") Then Return
+            Execute("DELETE FROM tbl_addgroup WHERE serialno=@p0", serial)
+            Reload()
         Catch ex As Exception
-            MessageBox.Show(ex.ToString)
-        End Try
-    End Sub
-    Private Sub autogen()
-        Try
-            openconnection()
-            Dim number As Integer
-            cmd = New SqlCommand("Select Max(serialno) from tbl_addgroup", cn)
-
-            If IsDBNull(cmd.ExecuteScalar) Then
-                number = 1
-                TextBox2.Text = number
-            Else
-                number = cmd.ExecuteScalar + 1
-                TextBox2.Text = number
-            End If
-            closeconnection()
-        Catch ex As Exception
-            MessageBox.Show(ex.Message)
-        End Try
-       
-    End Sub
-
-    Private Sub frm_addtestgroup_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        Try
-            autogen()
-            dgv()
-            btn_save.Enabled = True
-            btn_delete.Enabled = False
-            btn_update.Enabled = False
-        Catch ex As Exception
-            MessageBox.Show(ex.ToString)
-        End Try
-        
-    End Sub
-    Private Sub dgv()
-        Try
-            dgvData.Rows.Clear()
-            Dim b As Int64
-            Dim a As String
-            openconnection()
-            str = "select * from tbl_addgroup"
-            cmd = New SqlCommand(str, cn)
-            dr = cmd.ExecuteReader
-            While dr.Read
-                a = dr.GetString("0")
-                b = dr.GetInt64("1")
-                dgvData.Rows.Add(a, b)
-            End While
-            dr.Close()
-            With dgvData
-                .AlternatingRowsDefaultCellStyle.BackColor = Color.AliceBlue
-                ' Adjust Header Styles
-                With .ColumnHeadersDefaultCellStyle
-                    .BackColor = Color.Navy
-                    .ForeColor = Color.Black ' Color.White
-                    .Font = New Font("Tahoma", 9, FontStyle.Bold)
-                End With
-            End With
-            closeconnection()
-        Catch ex As Exception
-            MessageBox.Show(ex.Message)
+            ShowError(ex)
         End Try
     End Sub
 
     Private Sub dgvData_CellMouseClick(sender As Object, e As DataGridViewCellMouseEventArgs) Handles dgvData.CellMouseClick
-        Try
-            Dim iRow As Integer
-            iRow = dgvData.CurrentRow.Index
-            TextBox1.Text = "" & dgvData.Item(0, iRow).Value
-            TextBox2.Text = "" & dgvData.Item(1, iRow).Value
-            btn_delete.Enabled = True
-            btn_update.Enabled = True
-            btn_save.Enabled = False
-        Catch ex As Exception
-            MessageBox.Show(ex.ToString)
-        End Try
-        
+        If e.RowIndex < 0 Then Return
+        TextBox1.Text = dgvData.Rows(e.RowIndex).Cells(0).Value.ToString()
+        TextBox2.Text = dgvData.Rows(e.RowIndex).Cells(1).Value.ToString()
+        btn_delete.Enabled = True
+        btn_update.Enabled = True
+        btn_save.Enabled = False
     End Sub
 
-    Private Sub btn_refresh_Click(sender As Object, e As EventArgs) Handles btn_refresh.Click
-        Try
-            autogen()
-            dgv()
-            btn_save.Enabled = True
-            btn_delete.Enabled = False
-            btn_update.Enabled = False
-        Catch ex As Exception
-            MessageBox.Show(ex.ToString)
-        End Try
-    End Sub
 End Class

@@ -51,29 +51,29 @@ Partial Class frm_adduser
         'TextBox1
         '
         Me.TextBox1.Font = New System.Drawing.Font("Tahoma", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox1.Location = New System.Drawing.Point(140, 250)
+        Me.TextBox1.Location = New System.Drawing.Point(283, 250)
         Me.TextBox1.Name = "TextBox1"
-        Me.TextBox1.Size = New System.Drawing.Size(219, 26)
+        Me.TextBox1.Size = New System.Drawing.Size(380, 26)
         Me.TextBox1.TabIndex = 0
         Me.TextBox1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         '
         'TextBox2
         '
         Me.TextBox2.Font = New System.Drawing.Font("Tahoma", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox2.Location = New System.Drawing.Point(140, 306)
+        Me.TextBox2.Location = New System.Drawing.Point(283, 308)
         Me.TextBox2.Name = "TextBox2"
         Me.TextBox2.PasswordChar = Global.Microsoft.VisualBasic.ChrW(42)
-        Me.TextBox2.Size = New System.Drawing.Size(219, 26)
+        Me.TextBox2.Size = New System.Drawing.Size(380, 26)
         Me.TextBox2.TabIndex = 1
         Me.TextBox2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         '
         'TextBox3
         '
         Me.TextBox3.Font = New System.Drawing.Font("Tahoma", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox3.Location = New System.Drawing.Point(140, 365)
+        Me.TextBox3.Location = New System.Drawing.Point(283, 366)
         Me.TextBox3.Name = "TextBox3"
         Me.TextBox3.PasswordChar = Global.Microsoft.VisualBasic.ChrW(42)
-        Me.TextBox3.Size = New System.Drawing.Size(219, 26)
+        Me.TextBox3.Size = New System.Drawing.Size(380, 26)
         Me.TextBox3.TabIndex = 2
         Me.TextBox3.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         '
@@ -82,9 +82,9 @@ Partial Class frm_adduser
         Me.ComboBox1.Font = New System.Drawing.Font("Tahoma", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.ComboBox1.FormattingEnabled = True
         Me.ComboBox1.Items.AddRange(New Object() {"USER", "ADMINISTRATOR", "LAB TECHNICIAN"})
-        Me.ComboBox1.Location = New System.Drawing.Point(140, 481)
+        Me.ComboBox1.Location = New System.Drawing.Point(283, 482)
         Me.ComboBox1.Name = "ComboBox1"
-        Me.ComboBox1.Size = New System.Drawing.Size(219, 26)
+        Me.ComboBox1.Size = New System.Drawing.Size(380, 26)
         Me.ComboBox1.TabIndex = 3
         '
         'DateTimePicker1
@@ -92,18 +92,18 @@ Partial Class frm_adduser
         Me.DateTimePicker1.CustomFormat = "dd/MM/yyyy"
         Me.DateTimePicker1.Font = New System.Drawing.Font("Tahoma", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.DateTimePicker1.Format = System.Windows.Forms.DateTimePickerFormat.Custom
-        Me.DateTimePicker1.Location = New System.Drawing.Point(140, 423)
+        Me.DateTimePicker1.Location = New System.Drawing.Point(283, 424)
         Me.DateTimePicker1.Name = "DateTimePicker1"
-        Me.DateTimePicker1.Size = New System.Drawing.Size(219, 26)
+        Me.DateTimePicker1.Size = New System.Drawing.Size(380, 26)
         Me.DateTimePicker1.TabIndex = 4
         '
         'dgvData
         '
         Me.dgvData.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
         Me.dgvData.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Column1, Me.Column2, Me.Column3, Me.Column4})
-        Me.dgvData.Location = New System.Drawing.Point(92, 38)
+        Me.dgvData.Location = New System.Drawing.Point(283, 38)
         Me.dgvData.Name = "dgvData"
-        Me.dgvData.Size = New System.Drawing.Size(694, 150)
+        Me.dgvData.Size = New System.Drawing.Size(600, 170)
         Me.dgvData.TabIndex = 5
         '
         'Column1
@@ -144,7 +144,7 @@ Partial Class frm_adduser
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Tahoma", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(140, 234)
+        Me.Label1.Location = New System.Drawing.Point(280, 230)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(67, 16)
         Me.Label1.TabIndex = 6
@@ -154,7 +154,7 @@ Partial Class frm_adduser
         '
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Tahoma", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(140, 287)
+        Me.Label2.Location = New System.Drawing.Point(280, 288)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(63, 16)
         Me.Label2.TabIndex = 7
@@ -164,7 +164,7 @@ Partial Class frm_adduser
         '
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Tahoma", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(137, 346)
+        Me.Label3.Location = New System.Drawing.Point(280, 346)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(112, 16)
         Me.Label3.TabIndex = 8
@@ -174,7 +174,7 @@ Partial Class frm_adduser
         '
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Tahoma", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.Location = New System.Drawing.Point(137, 404)
+        Me.Label4.Location = New System.Drawing.Point(280, 404)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(81, 16)
         Me.Label4.TabIndex = 9
@@ -184,7 +184,7 @@ Partial Class frm_adduser
         '
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Tahoma", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label5.Location = New System.Drawing.Point(140, 462)
+        Me.Label5.Location = New System.Drawing.Point(280, 462)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(66, 16)
         Me.Label5.TabIndex = 10
@@ -195,9 +195,9 @@ Partial Class frm_adduser
         Me.btn_save.BackColor = System.Drawing.Color.DodgerBlue
         Me.btn_save.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btn_save.ForeColor = System.Drawing.SystemColors.ButtonHighlight
-        Me.btn_save.Location = New System.Drawing.Point(433, 252)
+        Me.btn_save.Location = New System.Drawing.Point(713, 250)
         Me.btn_save.Name = "btn_save"
-        Me.btn_save.Size = New System.Drawing.Size(146, 45)
+        Me.btn_save.Size = New System.Drawing.Size(170, 45)
         Me.btn_save.TabIndex = 11
         Me.btn_save.Text = "SAVE"
         Me.btn_save.UseVisualStyleBackColor = False
@@ -207,9 +207,9 @@ Partial Class frm_adduser
         Me.btn_update.BackColor = System.Drawing.Color.MediumOrchid
         Me.btn_update.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btn_update.ForeColor = System.Drawing.SystemColors.ButtonHighlight
-        Me.btn_update.Location = New System.Drawing.Point(433, 302)
+        Me.btn_update.Location = New System.Drawing.Point(713, 311)
         Me.btn_update.Name = "btn_update"
-        Me.btn_update.Size = New System.Drawing.Size(146, 45)
+        Me.btn_update.Size = New System.Drawing.Size(170, 45)
         Me.btn_update.TabIndex = 12
         Me.btn_update.Text = "UPDATE"
         Me.btn_update.UseVisualStyleBackColor = False
@@ -219,9 +219,9 @@ Partial Class frm_adduser
         Me.btn_delete.BackColor = System.Drawing.Color.FromArgb(CType(CType(255, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(128, Byte), Integer))
         Me.btn_delete.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btn_delete.ForeColor = System.Drawing.SystemColors.ButtonHighlight
-        Me.btn_delete.Location = New System.Drawing.Point(433, 354)
+        Me.btn_delete.Location = New System.Drawing.Point(713, 372)
         Me.btn_delete.Name = "btn_delete"
-        Me.btn_delete.Size = New System.Drawing.Size(146, 45)
+        Me.btn_delete.Size = New System.Drawing.Size(170, 45)
         Me.btn_delete.TabIndex = 13
         Me.btn_delete.Text = "DELETE"
         Me.btn_delete.UseVisualStyleBackColor = False
@@ -231,9 +231,9 @@ Partial Class frm_adduser
         Me.btn_close.BackColor = System.Drawing.Color.OrangeRed
         Me.btn_close.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btn_close.ForeColor = System.Drawing.SystemColors.ButtonHighlight
-        Me.btn_close.Location = New System.Drawing.Point(433, 404)
+        Me.btn_close.Location = New System.Drawing.Point(713, 433)
         Me.btn_close.Name = "btn_close"
-        Me.btn_close.Size = New System.Drawing.Size(146, 45)
+        Me.btn_close.Size = New System.Drawing.Size(170, 45)
         Me.btn_close.TabIndex = 14
         Me.btn_close.Text = "CLOSE"
         Me.btn_close.UseVisualStyleBackColor = False
