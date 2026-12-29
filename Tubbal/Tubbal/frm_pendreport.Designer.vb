@@ -56,7 +56,7 @@ Partial Class frm_pendreport
         '
         Me.dtpDateFrom.CustomFormat = "dd/MM/yyyy"
         Me.dtpDateFrom.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.dtpDateFrom.Location = New System.Drawing.Point(177, 84)
+        Me.dtpDateFrom.Location = New System.Drawing.Point(620, 107)
         Me.dtpDateFrom.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.dtpDateFrom.Name = "dtpDateFrom"
         Me.dtpDateFrom.Size = New System.Drawing.Size(171, 26)
@@ -67,7 +67,7 @@ Partial Class frm_pendreport
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Tahoma", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(179, 59)
+        Me.Label1.Location = New System.Drawing.Point(617, 84)
         Me.Label1.Margin = New System.Windows.Forms.Padding(5, 0, 5, 0)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(46, 19)
@@ -78,7 +78,7 @@ Partial Class frm_pendreport
         '
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Tahoma", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(385, 59)
+        Me.Label2.Location = New System.Drawing.Point(804, 84)
         Me.Label2.Margin = New System.Windows.Forms.Padding(5, 0, 5, 0)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(28, 19)
@@ -89,7 +89,7 @@ Partial Class frm_pendreport
         '
         Me.dtpDateTo.CustomFormat = "dd/MM/yyyy"
         Me.dtpDateTo.Format = System.Windows.Forms.DateTimePickerFormat.[Short]
-        Me.dtpDateTo.Location = New System.Drawing.Point(383, 84)
+        Me.dtpDateTo.Location = New System.Drawing.Point(807, 107)
         Me.dtpDateTo.Margin = New System.Windows.Forms.Padding(5, 6, 5, 6)
         Me.dtpDateTo.Name = "dtpDateTo"
         Me.dtpDateTo.Size = New System.Drawing.Size(171, 26)
@@ -99,7 +99,7 @@ Partial Class frm_pendreport
         'Label3
         '
         Me.Label3.AutoSize = True
-        Me.Label3.Location = New System.Drawing.Point(53, 163)
+        Me.Label3.Location = New System.Drawing.Point(25, 84)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(60, 18)
         Me.Label3.TabIndex = 5
@@ -108,7 +108,7 @@ Partial Class frm_pendreport
         'Label4
         '
         Me.Label4.AutoSize = True
-        Me.Label4.Location = New System.Drawing.Point(159, 163)
+        Me.Label4.Location = New System.Drawing.Point(141, 84)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(96, 18)
         Me.Label4.TabIndex = 5
@@ -117,17 +117,16 @@ Partial Class frm_pendreport
         'Label6
         '
         Me.Label6.AutoSize = True
-        Me.Label6.Location = New System.Drawing.Point(393, 163)
+        Me.Label6.Location = New System.Drawing.Point(397, 84)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(81, 18)
         Me.Label6.TabIndex = 5
         Me.Label6.Text = "Contact No"
-        Me.Label6.Visible = False
         '
         'TextBox1
         '
         Me.TextBox1.BackColor = System.Drawing.SystemColors.Control
-        Me.TextBox1.Location = New System.Drawing.Point(51, 186)
+        Me.TextBox1.Location = New System.Drawing.Point(28, 107)
         Me.TextBox1.Name = "TextBox1"
         Me.TextBox1.Size = New System.Drawing.Size(100, 26)
         Me.TextBox1.TabIndex = 6
@@ -136,28 +135,27 @@ Partial Class frm_pendreport
         'TextBox2
         '
         Me.TextBox2.BackColor = System.Drawing.SystemColors.Control
-        Me.TextBox2.Location = New System.Drawing.Point(157, 186)
+        Me.TextBox2.Location = New System.Drawing.Point(144, 107)
         Me.TextBox2.Name = "TextBox2"
-        Me.TextBox2.Size = New System.Drawing.Size(228, 26)
+        Me.TextBox2.Size = New System.Drawing.Size(240, 26)
         Me.TextBox2.TabIndex = 6
         '
         'TextBox4
         '
         Me.TextBox4.BackColor = System.Drawing.SystemColors.Control
-        Me.TextBox4.Location = New System.Drawing.Point(391, 186)
+        Me.TextBox4.Location = New System.Drawing.Point(400, 107)
         Me.TextBox4.Name = "TextBox4"
-        Me.TextBox4.Size = New System.Drawing.Size(133, 26)
+        Me.TextBox4.Size = New System.Drawing.Size(150, 26)
         Me.TextBox4.TabIndex = 6
-        Me.TextBox4.Visible = False
         '
         'dgvData
         '
         Me.dgvData.AllowUserToAddRows = False
         Me.dgvData.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
         Me.dgvData.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Column1, Me.Column2, Me.Column3, Me.Column4, Me.Column5, Me.Column6, Me.Column7, Me.Column8, Me.Column9})
-        Me.dgvData.Location = New System.Drawing.Point(53, 227)
+        Me.dgvData.Location = New System.Drawing.Point(28, 150)
         Me.dgvData.Name = "dgvData"
-        Me.dgvData.Size = New System.Drawing.Size(944, 393)
+        Me.dgvData.Size = New System.Drawing.Size(1110, 470)
         Me.dgvData.TabIndex = 7
         '
         'Column1
@@ -226,7 +224,7 @@ Partial Class frm_pendreport
         Me.Label7.AutoSize = True
         Me.Label7.Font = New System.Drawing.Font("Tahoma", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label7.ForeColor = System.Drawing.Color.DimGray
-        Me.Label7.Location = New System.Drawing.Point(71, 27)
+        Me.Label7.Location = New System.Drawing.Point(92, 22)
         Me.Label7.Name = "Label7"
         Me.Label7.Size = New System.Drawing.Size(198, 23)
         Me.Label7.TabIndex = 9
@@ -245,7 +243,7 @@ Partial Class frm_pendreport
         'PictureBox1
         '
         Me.PictureBox1.Image = CType(resources.GetObject("PictureBox1.Image"), System.Drawing.Image)
-        Me.PictureBox1.Location = New System.Drawing.Point(12, 12)
+        Me.PictureBox1.Location = New System.Drawing.Point(28, 9)
         Me.PictureBox1.Name = "PictureBox1"
         Me.PictureBox1.Size = New System.Drawing.Size(53, 49)
         Me.PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
@@ -274,14 +272,14 @@ Partial Class frm_pendreport
         Me.btn_ok.IconVisible = True
         Me.btn_ok.IconZoom = 90.0R
         Me.btn_ok.IsTab = False
-        Me.btn_ok.Location = New System.Drawing.Point(572, 77)
+        Me.btn_ok.Location = New System.Drawing.Point(994, 99)
         Me.btn_ok.Margin = New System.Windows.Forms.Padding(4)
         Me.btn_ok.Name = "btn_ok"
         Me.btn_ok.Normalcolor = System.Drawing.Color.FromArgb(CType(CType(128, Byte), Integer), CType(CType(128, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.btn_ok.OnHovercolor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.btn_ok.OnHoverTextColor = System.Drawing.Color.White
         Me.btn_ok.selected = False
-        Me.btn_ok.Size = New System.Drawing.Size(92, 42)
+        Me.btn_ok.Size = New System.Drawing.Size(144, 40)
         Me.btn_ok.TabIndex = 4
         Me.btn_ok.Text = "OK"
         Me.btn_ok.TextAlign = System.Drawing.ContentAlignment.MiddleLeft

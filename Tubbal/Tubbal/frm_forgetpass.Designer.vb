@@ -42,6 +42,7 @@ Partial Class frm_forgetpass
         'TextBox1
         '
         Me.TextBox1.Font = New System.Drawing.Font("Tahoma", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.TextBox1.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.TextBox1.Location = New System.Drawing.Point(704, 328)
         Me.TextBox1.Name = "TextBox1"
         Me.TextBox1.Size = New System.Drawing.Size(200, 26)
@@ -52,6 +53,7 @@ Partial Class frm_forgetpass
         Me.DateTimePicker1.CustomFormat = "dd/MM/yyyy"
         Me.DateTimePicker1.Font = New System.Drawing.Font("Tahoma", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.DateTimePicker1.Format = System.Windows.Forms.DateTimePickerFormat.Custom
+        Me.DateTimePicker1.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.DateTimePicker1.Location = New System.Drawing.Point(704, 395)
         Me.DateTimePicker1.Name = "DateTimePicker1"
         Me.DateTimePicker1.Size = New System.Drawing.Size(200, 26)
@@ -61,6 +63,7 @@ Partial Class frm_forgetpass
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Tahoma", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.Label1.Location = New System.Drawing.Point(702, 309)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(67, 16)
@@ -71,6 +74,7 @@ Partial Class frm_forgetpass
         '
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Tahoma", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.Label2.Location = New System.Drawing.Point(702, 374)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(81, 16)
@@ -83,6 +87,7 @@ Partial Class frm_forgetpass
         Me.Panel1.Controls.Add(Me.btn_getpass)
         Me.Panel1.Controls.Add(Me.Panel3)
         Me.Panel1.Controls.Add(Me.Panel2)
+        Me.Panel1.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.Panel1.Location = New System.Drawing.Point(443, 209)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(519, 345)
@@ -98,7 +103,7 @@ Partial Class frm_forgetpass
         Me.btn_getpass.Name = "btn_getpass"
         Me.btn_getpass.Size = New System.Drawing.Size(131, 40)
         Me.btn_getpass.TabIndex = 2
-        Me.btn_getpass.Text = "Get Password"
+        Me.btn_getpass.Text = "Reset Password"
         Me.btn_getpass.UseVisualStyleBackColor = False
         '
         'Panel3

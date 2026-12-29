@@ -62,9 +62,9 @@ Partial Class frm_company
         '
         Me.TextBox1.BackColor = System.Drawing.Color.WhiteSmoke
         Me.TextBox1.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox1.Location = New System.Drawing.Point(58, 106)
+        Me.TextBox1.Location = New System.Drawing.Point(28, 107)
         Me.TextBox1.Name = "TextBox1"
-        Me.TextBox1.Size = New System.Drawing.Size(252, 26)
+        Me.TextBox1.Size = New System.Drawing.Size(480, 26)
         Me.TextBox1.TabIndex = 0
         Me.TextBox1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         '
@@ -72,9 +72,9 @@ Partial Class frm_company
         '
         Me.TextBox2.BackColor = System.Drawing.Color.WhiteSmoke
         Me.TextBox2.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox2.Location = New System.Drawing.Point(58, 162)
+        Me.TextBox2.Location = New System.Drawing.Point(28, 163)
         Me.TextBox2.Name = "TextBox2"
-        Me.TextBox2.Size = New System.Drawing.Size(252, 26)
+        Me.TextBox2.Size = New System.Drawing.Size(480, 26)
         Me.TextBox2.TabIndex = 1
         Me.TextBox2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         '
@@ -82,9 +82,9 @@ Partial Class frm_company
         '
         Me.TextBox3.BackColor = System.Drawing.Color.WhiteSmoke
         Me.TextBox3.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox3.Location = New System.Drawing.Point(58, 218)
+        Me.TextBox3.Location = New System.Drawing.Point(28, 219)
         Me.TextBox3.Name = "TextBox3"
-        Me.TextBox3.Size = New System.Drawing.Size(252, 26)
+        Me.TextBox3.Size = New System.Drawing.Size(480, 26)
         Me.TextBox3.TabIndex = 2
         Me.TextBox3.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         '
@@ -92,9 +92,9 @@ Partial Class frm_company
         '
         Me.TextBox4.BackColor = System.Drawing.Color.WhiteSmoke
         Me.TextBox4.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox4.Location = New System.Drawing.Point(58, 271)
+        Me.TextBox4.Location = New System.Drawing.Point(28, 275)
         Me.TextBox4.Name = "TextBox4"
-        Me.TextBox4.Size = New System.Drawing.Size(252, 26)
+        Me.TextBox4.Size = New System.Drawing.Size(480, 26)
         Me.TextBox4.TabIndex = 3
         Me.TextBox4.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         '
@@ -102,9 +102,9 @@ Partial Class frm_company
         '
         Me.TextBox5.BackColor = System.Drawing.Color.WhiteSmoke
         Me.TextBox5.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.TextBox5.Location = New System.Drawing.Point(58, 324)
+        Me.TextBox5.Location = New System.Drawing.Point(28, 331)
         Me.TextBox5.Name = "TextBox5"
-        Me.TextBox5.Size = New System.Drawing.Size(252, 26)
+        Me.TextBox5.Size = New System.Drawing.Size(480, 26)
         Me.TextBox5.TabIndex = 4
         Me.TextBox5.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
         '
@@ -112,7 +112,7 @@ Partial Class frm_company
         '
         Me.Label1.AutoSize = True
         Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(57, 85)
+        Me.Label1.Location = New System.Drawing.Point(25, 86)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(116, 18)
         Me.Label1.TabIndex = 5
@@ -122,7 +122,7 @@ Partial Class frm_company
         '
         Me.Label2.AutoSize = True
         Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(58, 143)
+        Me.Label2.Location = New System.Drawing.Point(25, 142)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(62, 18)
         Me.Label2.TabIndex = 5
@@ -132,7 +132,7 @@ Partial Class frm_company
         '
         Me.Label3.AutoSize = True
         Me.Label3.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label3.Location = New System.Drawing.Point(58, 199)
+        Me.Label3.Location = New System.Drawing.Point(25, 198)
         Me.Label3.Name = "Label3"
         Me.Label3.Size = New System.Drawing.Size(33, 18)
         Me.Label3.TabIndex = 5
@@ -142,7 +142,7 @@ Partial Class frm_company
         '
         Me.Label4.AutoSize = True
         Me.Label4.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label4.Location = New System.Drawing.Point(58, 252)
+        Me.Label4.Location = New System.Drawing.Point(25, 254)
         Me.Label4.Name = "Label4"
         Me.Label4.Size = New System.Drawing.Size(42, 18)
         Me.Label4.TabIndex = 5
@@ -152,7 +152,7 @@ Partial Class frm_company
         '
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label5.Location = New System.Drawing.Point(58, 305)
+        Me.Label5.Location = New System.Drawing.Point(25, 310)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(75, 18)
         Me.Label5.TabIndex = 5
@@ -163,9 +163,9 @@ Partial Class frm_company
         Me.PictureBox1.BackColor = System.Drawing.SystemColors.Control
         Me.PictureBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.PictureBox1.Image = Global.Tubbal.My.Resources.Resources.Company1
-        Me.PictureBox1.Location = New System.Drawing.Point(400, 106)
+        Me.PictureBox1.Location = New System.Drawing.Point(544, 107)
         Me.PictureBox1.Name = "PictureBox1"
-        Me.PictureBox1.Size = New System.Drawing.Size(190, 191)
+        Me.PictureBox1.Size = New System.Drawing.Size(300, 200)
         Me.PictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
         Me.PictureBox1.TabIndex = 6
         Me.PictureBox1.TabStop = False
@@ -181,12 +181,12 @@ Partial Class frm_company
         Me.btn_Browse.ForeColor = System.Drawing.Color.White
         Me.btn_Browse.Image = CType(resources.GetObject("btn_Browse.Image"), System.Drawing.Image)
         Me.btn_Browse.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btn_Browse.Location = New System.Drawing.Point(446, 303)
+        Me.btn_Browse.Location = New System.Drawing.Point(544, 315)
         Me.btn_Browse.Name = "btn_Browse"
-        Me.btn_Browse.Size = New System.Drawing.Size(97, 32)
+        Me.btn_Browse.Size = New System.Drawing.Size(300, 36)
         Me.btn_Browse.TabIndex = 7
         Me.btn_Browse.Text = "&Browse"
-        Me.btn_Browse.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        Me.btn_Browse.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         Me.btn_Browse.UseVisualStyleBackColor = False
         '
         'btn_save
@@ -199,9 +199,9 @@ Partial Class frm_company
         Me.btn_save.ForeColor = System.Drawing.Color.White
         Me.btn_save.Image = CType(resources.GetObject("btn_save.Image"), System.Drawing.Image)
         Me.btn_save.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btn_save.Location = New System.Drawing.Point(634, 107)
+        Me.btn_save.Location = New System.Drawing.Point(994, 107)
         Me.btn_save.Name = "btn_save"
-        Me.btn_save.Size = New System.Drawing.Size(170, 41)
+        Me.btn_save.Size = New System.Drawing.Size(144, 47)
         Me.btn_save.TabIndex = 8
         Me.btn_save.Text = "SAVE"
         Me.btn_save.UseVisualStyleBackColor = False
@@ -216,9 +216,9 @@ Partial Class frm_company
         Me.btn_delete.ForeColor = System.Drawing.Color.White
         Me.btn_delete.Image = CType(resources.GetObject("btn_delete.Image"), System.Drawing.Image)
         Me.btn_delete.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btn_delete.Location = New System.Drawing.Point(634, 218)
+        Me.btn_delete.Location = New System.Drawing.Point(994, 219)
         Me.btn_delete.Name = "btn_delete"
-        Me.btn_delete.Size = New System.Drawing.Size(170, 41)
+        Me.btn_delete.Size = New System.Drawing.Size(144, 47)
         Me.btn_delete.TabIndex = 9
         Me.btn_delete.Text = "DELETE"
         Me.btn_delete.UseVisualStyleBackColor = False
@@ -233,9 +233,9 @@ Partial Class frm_company
         Me.btn_update.ForeColor = System.Drawing.Color.White
         Me.btn_update.Image = CType(resources.GetObject("btn_update.Image"), System.Drawing.Image)
         Me.btn_update.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft
-        Me.btn_update.Location = New System.Drawing.Point(634, 162)
+        Me.btn_update.Location = New System.Drawing.Point(994, 163)
         Me.btn_update.Name = "btn_update"
-        Me.btn_update.Size = New System.Drawing.Size(170, 41)
+        Me.btn_update.Size = New System.Drawing.Size(144, 47)
         Me.btn_update.TabIndex = 8
         Me.btn_update.Text = "UPDATE"
         Me.btn_update.UseVisualStyleBackColor = False
@@ -247,9 +247,9 @@ Partial Class frm_company
         Me.dgvData.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.[Single]
         Me.dgvData.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
         Me.dgvData.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.Column1, Me.Column2, Me.Column3, Me.Column4, Me.Column5, Me.Column6, Me.Column7})
-        Me.dgvData.Location = New System.Drawing.Point(59, 374)
+        Me.dgvData.Location = New System.Drawing.Point(28, 392)
         Me.dgvData.Name = "dgvData"
-        Me.dgvData.Size = New System.Drawing.Size(745, 122)
+        Me.dgvData.Size = New System.Drawing.Size(1110, 228)
         Me.dgvData.TabIndex = 10
         '
         'Column1
@@ -294,9 +294,9 @@ Partial Class frm_company
         'PictureBox2
         '
         Me.PictureBox2.Image = CType(resources.GetObject("PictureBox2.Image"), System.Drawing.Image)
-        Me.PictureBox2.Location = New System.Drawing.Point(14, 12)
+        Me.PictureBox2.Location = New System.Drawing.Point(28, 9)
         Me.PictureBox2.Name = "PictureBox2"
-        Me.PictureBox2.Size = New System.Drawing.Size(53, 55)
+        Me.PictureBox2.Size = New System.Drawing.Size(53, 49)
         Me.PictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage
         Me.PictureBox2.TabIndex = 11
         Me.PictureBox2.TabStop = False
@@ -306,7 +306,7 @@ Partial Class frm_company
         Me.Label12.AutoSize = True
         Me.Label12.Font = New System.Drawing.Font("Tahoma", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label12.ForeColor = System.Drawing.Color.DimGray
-        Me.Label12.Location = New System.Drawing.Point(73, 23)
+        Me.Label12.Location = New System.Drawing.Point(92, 22)
         Me.Label12.Name = "Label12"
         Me.Label12.Size = New System.Drawing.Size(155, 23)
         Me.Label12.TabIndex = 23
@@ -316,7 +316,7 @@ Partial Class frm_company
         '
         Me.LinkLabel1.AutoSize = True
         Me.LinkLabel1.Font = New System.Drawing.Font("Microsoft Sans Serif", 9.75!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.LinkLabel1.Location = New System.Drawing.Point(569, 346)
+        Me.LinkLabel1.Location = New System.Drawing.Point(902, 370)
         Me.LinkLabel1.Name = "LinkLabel1"
         Me.LinkLabel1.Size = New System.Drawing.Size(236, 16)
         Me.LinkLabel1.TabIndex = 24
@@ -328,7 +328,7 @@ Partial Class frm_company
         Me.btn_exit.BackColor = System.Drawing.SystemColors.Control
         Me.btn_exit.Image = CType(resources.GetObject("btn_exit.Image"), System.Drawing.Image)
         Me.btn_exit.ImageActive = Nothing
-        Me.btn_exit.Location = New System.Drawing.Point(794, 12)
+        Me.btn_exit.Location = New System.Drawing.Point(1102, 12)
         Me.btn_exit.Name = "btn_exit"
         Me.btn_exit.Size = New System.Drawing.Size(36, 38)
         Me.btn_exit.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom
@@ -351,7 +351,7 @@ Partial Class frm_company
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(842, 520)
+        Me.ClientSize = New System.Drawing.Size(1166, 640)
         Me.Controls.Add(Me.btn_exit)
         Me.Controls.Add(Me.LinkLabel1)
         Me.Controls.Add(Me.Label12)

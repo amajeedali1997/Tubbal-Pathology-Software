@@ -75,38 +75,38 @@ Partial Class frm_addtest
         'Column1
         '
         Me.Column1.HeaderText = "Test Name"
+        Me.Column1.Width = 165
         Me.Column1.Name = "Column1"
-        Me.Column1.Width = 150
         '
         'Column2
         '
         Me.Column2.HeaderText = "S No"
+        Me.Column2.Width = 48
         Me.Column2.Name = "Column2"
-        Me.Column2.Width = 70
         '
         'Column3
         '
         Me.Column3.HeaderText = "Group Name"
+        Me.Column3.Width = 160
         Me.Column3.Name = "Column3"
-        Me.Column3.Width = 150
         '
         'Column4
         '
         Me.Column4.HeaderText = "Unit"
+        Me.Column4.Width = 75
         Me.Column4.Name = "Column4"
-        Me.Column4.Width = 80
         '
         'Column5
         '
         Me.Column5.HeaderText = "Cost"
+        Me.Column5.Width = 75
         Me.Column5.Name = "Column5"
-        Me.Column5.Width = 50
         '
         'Column6
         '
         Me.Column6.HeaderText = "Normal Range"
+        Me.Column6.Width = 165
         Me.Column6.Name = "Column6"
-        Me.Column6.Width = 150
         '
         'BunifuFlatButton3
         '

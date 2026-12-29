@@ -1,63 +1,46 @@
-﻿Imports System.Data.SqlClient
-Imports System.Data
-Public Class frm_login
+﻿Public Class frm_login
+
+    Private Sub frm_login_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        Me.Icon = AppIcon()
+        AcceptButton = btn_login
+        cbo_usertype.DropDownStyle = ComboBoxStyle.DropDownList
+        cbo_usertype.SelectedItem = RoleAdmin
+    End Sub
 
     Private Sub btn_login_Click(sender As Object, e As EventArgs) Handles btn_login.Click
+        If txt_username.Text.Trim() = "" OrElse txt_password.Text = "" OrElse cbo_usertype.Text = "" Then
+            Warn("Please fill in the username, password and user type.", "Fill the Details")
+            Return
+        End If
         Try
-
-            If txt_username.Text = "" Or txt_password.Text = "" Then
-                MsgBox("Plz Fill All the info", MsgBoxStyle.Exclamation, "Fill the Details")
-            Else
-                openconnection()
-                Dim cmd As New SqlCommand("Select * from tbl_user where username=@username and password=@pass and usertype=@utype", cn)
-
-                cmd.Parameters.Add("@username", SqlDbType.VarChar).Value = txt_username.Text
-                cmd.Parameters.Add("@pass", SqlDbType.VarChar).Value = txt_password.Text
-                cmd.Parameters.Add("@utype", SqlDbType.VarChar).Value = cbo_usertype.Text
-                Dim da As New SqlDataAdapter(cmd)
-                Dim table As New DataTable()
-                da.Fill(table)
-                If table.Rows.Count() <= 0 Then
-                    MessageBox.Show("Username or Password or UserType is Incorrect", "Login Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-                Else
-                    If cbo_usertype.Text = "USER" Then
-                        frm_main.btn_addcompany.Visible = False
-                        frm_main.btn_adduser.Visible = False
-                        frm_main.btn_addtest.Visible = False
-                        frm_main.btn_addgroup.Visible = False
-                        frm_main.lbl_user.Text = txt_username.Text
-                    ElseIf cbo_usertype.Text = "LAB TECHNICIAN" Then
-                        frm_main.btn_addcompany.Visible = False
-                        frm_main.btn_adduser.Visible = False
-                        frm_main.btn_addtest.Visible = False
-                        frm_main.btn_addgroup.Visible = False
-                        frm_main.btn_adddoctor.Enabled = False
-                        frm_main.btn_allreports.Enabled = False
-                        frm_main.btn_commission.Enabled = False
-                        frm_main.lbl_user.Text = txt_username.Text
-                    End If
-                    frm_main.lbl_user.Text = txt_username.Text
-                    txt_username.Clear()
-                    txt_password.Clear()
-                    txt_username.Focus()
-                    Me.Hide()
-                    frm_main.Show()
-                End If
+            If Not CheckLogin(txt_username.Text, txt_password.Text, cbo_usertype.Text) Then
+                MessageBox.Show("Username, password or user type is incorrect.", "Login Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                Return
             End If
-            closeconnection()
+            Dim isAdmin As Boolean = cbo_usertype.Text = RoleAdmin
+            Dim isTechnician As Boolean = cbo_usertype.Text = "LAB TECHNICIAN"
+            frm_main.btn_addcompany.Visible = isAdmin
+            frm_main.btn_adduser.Visible = isAdmin
+            frm_main.btn_settings.Visible = isAdmin
+            frm_main.btn_addtest.Visible = isAdmin
+            frm_main.btn_addgroup.Visible = isAdmin
+            frm_main.btn_adddoctor.Enabled = Not isTechnician
+            frm_main.btn_allreports.Enabled = Not isTechnician
+            frm_main.btn_commission.Enabled = Not isTechnician
+            frm_main.lbl_user.Text = txt_username.Text.Trim()
+            txt_username.Clear()
+            txt_password.Clear()
+            Me.Hide()
+            frm_main.Show()
         Catch ex As Exception
-            MessageBox.Show(ex.Message)
+            ShowError(ex)
         End Try
     End Sub
 
     Private Sub lbl_forgerpass_LinkClicked(sender As Object, e As LinkLabelLinkClickedEventArgs) Handles lbl_forgerpass.LinkClicked
-        frm_forgetpass.Show()
+        Using f As New frm_forgetpass()
+            f.ShowDialog(Me)
+        End Using
     End Sub
 
-    Private Sub frm_login_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-
-    End Sub
-    Private Sub frm_login_FormClosing(ByVal sender As System.Object, ByVal e As System.Windows.Forms.FormClosingEventArgs) Handles MyBase.FormClosing
-        Application.Exit()
-    End Sub
 End Class

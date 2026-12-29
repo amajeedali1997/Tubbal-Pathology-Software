@@ -55,6 +55,7 @@ Partial Class frm_login
         Me.Panel1.Controls.Add(Me.txt_username)
         Me.Panel1.Controls.Add(Me.Panel3)
         Me.Panel1.Controls.Add(Me.Panel2)
+        Me.Panel1.Anchor = System.Windows.Forms.AnchorStyles.None
         Me.Panel1.Location = New System.Drawing.Point(429, 176)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(519, 345)
@@ -69,7 +70,7 @@ Partial Class frm_login
         Me.lbl_forgerpass.Size = New System.Drawing.Size(113, 16)
         Me.lbl_forgerpass.TabIndex = 10
         Me.lbl_forgerpass.TabStop = True
-        Me.lbl_forgerpass.Text = "Foget Password?"
+        Me.lbl_forgerpass.Text = "Forgot Password?"
         '
         'btn_login
         '
