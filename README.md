@@ -1,6 +1,6 @@
 <div align="center">
 
-# Tubbal 2.0
+# Tubbal 2.1
 
 **Free, open-source pathology lab software for Windows**
 
@@ -86,6 +86,21 @@ Open **Settings** to export or import a backup, or to turn on the daily backup.
 
 Your data is stored in `%LOCALAPPDATA%\Tubbal\tubbal.db`. Each Windows user has their own data, and it cannot be shared over a network. Uninstalling Tubbal does not delete it.
 
+## Internet and privacy
+
+Tubbal works without the internet. The first time an administrator logs in, it asks whether it may contact sirpisoftwares.com. Nothing is sent before you choose **Allow**, unless you click a button that needs the internet, such as **Check for Updates**. You can change your choice at any time under **Settings**.
+
+| If you allow it or click it | What is sent |
+|---|---|
+| Count this computer, once a day | A random ID, the Tubbal version, the Windows version and the country set in Windows |
+| Show notices, such as a new version | Nothing about you. Tubbal only asks for the list of notices |
+| Click **Check for Updates** under **Settings** | Nothing about you. Tubbal asks for the same list and compares the version numbers |
+| Register your lab (a separate, optional form) | Only what you type in: lab name, contact person, phone, email and city |
+
+- **Patient details, results and bills are never sent.**
+- The website stores the time of each count, but not your IP address. As with any website, the web server itself may keep normal access logs.
+- To delete your lab's details, click **Remove Lab Details** under **Settings**, or send us an email.
+
 ## Help and support
 
 - **Email:** [amajeedali1997@gmail.com](mailto:amajeedali1997@gmail.com)
@@ -107,8 +122,9 @@ Tubbal is written in VB.NET (.NET Framework 4.8) and uses SQLite, FastReport Ope
 | Starting tests and groups | `Tubbal/Tubbal/Database/seed.sql` |
 | Bill and report layouts | `Tubbal/Tubbal/Reports/*.frx`, with FastReport Designer Community Edition |
 | How screens resize | `Tubbal/Tubbal/mdl_layout.vb` |
+| Everything that uses the internet | `Tubbal/Tubbal/mdl_connect.vb` |
 
-**Versions:** 2.0 is the current version. Version 1.5 used SQL Server and Crystal Reports, and is kept under the tag `v1.5` for reference only. Version 2.0 does not import data from 1.5.
+**Versions:** 2.1 is the current version. Version 1.5 used SQL Server and Crystal Reports, and is kept under the tag `v1.5` for reference only. Version 2 does not import data from 1.5.
 
 ## License
 

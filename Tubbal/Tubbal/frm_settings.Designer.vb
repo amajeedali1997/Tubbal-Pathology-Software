@@ -26,10 +26,19 @@ Partial Class frm_settings
         Me.btn_openfolder = New System.Windows.Forms.Button()
         Me.lbl_note = New System.Windows.Forms.Label()
         Me.lbl_dbfile = New System.Windows.Forms.Label()
+        Me.grp_online = New System.Windows.Forms.GroupBox()
+        Me.chk_usage = New System.Windows.Forms.CheckBox()
+        Me.chk_notices = New System.Windows.Forms.CheckBox()
+        Me.lbl_online = New System.Windows.Forms.Label()
+        Me.btn_register = New System.Windows.Forms.Button()
+        Me.btn_forget = New System.Windows.Forms.Button()
+        Me.btn_update = New System.Windows.Forms.Button()
+        Me.lbl_version = New System.Windows.Forms.Label()
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.num_keep, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.grp_backup.SuspendLayout()
         Me.grp_daily.SuspendLayout()
+        Me.grp_online.SuspendLayout()
         Me.SuspendLayout()
         '
         'Label1
@@ -229,6 +238,95 @@ Partial Class frm_settings
         Me.lbl_dbfile.TabIndex = 18
         Me.lbl_dbfile.Text = ""
         '
+        'grp_online
+        '
+        Me.grp_online.Controls.Add(Me.chk_usage)
+        Me.grp_online.Controls.Add(Me.chk_notices)
+        Me.grp_online.Controls.Add(Me.lbl_online)
+        Me.grp_online.Controls.Add(Me.btn_register)
+        Me.grp_online.Controls.Add(Me.btn_forget)
+        Me.grp_online.Controls.Add(Me.btn_update)
+        Me.grp_online.Controls.Add(Me.lbl_version)
+        Me.grp_online.Location = New System.Drawing.Point(28, 498)
+        Me.grp_online.Name = "grp_online"
+        Me.grp_online.Size = New System.Drawing.Size(1110, 130)
+        Me.grp_online.TabIndex = 19
+        Me.grp_online.Text = "Internet (optional)"
+        '
+        'chk_usage
+        '
+        Me.chk_usage.AutoSize = True
+        Me.chk_usage.Location = New System.Drawing.Point(20, 30)
+        Me.chk_usage.Name = "chk_usage"
+        Me.chk_usage.TabIndex = 20
+        Me.chk_usage.Text = "Count this computer (random ID, versions and country, once a day)"
+        '
+        'chk_notices
+        '
+        Me.chk_notices.AutoSize = True
+        Me.chk_notices.Location = New System.Drawing.Point(20, 60)
+        Me.chk_notices.Name = "chk_notices"
+        Me.chk_notices.TabIndex = 21
+        Me.chk_notices.Text = "Show notices from SIRPI SOFTWARES"
+        '
+        'lbl_online
+        '
+        Me.lbl_online.AutoSize = False
+        Me.lbl_online.Location = New System.Drawing.Point(17, 94)
+        Me.lbl_online.Name = "lbl_online"
+        Me.lbl_online.Size = New System.Drawing.Size(560, 24)
+        Me.lbl_online.TabIndex = 22
+        Me.lbl_online.Text = "Patient details, results and bills are never sent."
+        '
+        'btn_register
+        '
+        Me.btn_register.BackColor = System.Drawing.Color.DodgerBlue
+        Me.btn_register.FlatAppearance.BorderSize = 0
+        Me.btn_register.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btn_register.ForeColor = System.Drawing.Color.White
+        Me.btn_register.Location = New System.Drawing.Point(590, 26)
+        Me.btn_register.Name = "btn_register"
+        Me.btn_register.Size = New System.Drawing.Size(240, 40)
+        Me.btn_register.TabIndex = 23
+        Me.btn_register.Text = "REGISTER THIS LAB"
+        Me.btn_register.UseVisualStyleBackColor = False
+        '
+        'btn_forget
+        '
+        Me.btn_forget.BackColor = System.Drawing.Color.SlateGray
+        Me.btn_forget.FlatAppearance.BorderSize = 0
+        Me.btn_forget.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btn_forget.ForeColor = System.Drawing.Color.White
+        Me.btn_forget.Location = New System.Drawing.Point(850, 26)
+        Me.btn_forget.Name = "btn_forget"
+        Me.btn_forget.Size = New System.Drawing.Size(240, 40)
+        Me.btn_forget.TabIndex = 24
+        Me.btn_forget.Text = "REMOVE LAB DETAILS"
+        Me.btn_forget.UseVisualStyleBackColor = False
+        '
+        'btn_update
+        '
+        Me.btn_update.BackColor = System.Drawing.Color.SeaGreen
+        Me.btn_update.FlatAppearance.BorderSize = 0
+        Me.btn_update.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btn_update.ForeColor = System.Drawing.Color.White
+        Me.btn_update.Location = New System.Drawing.Point(590, 76)
+        Me.btn_update.Name = "btn_update"
+        Me.btn_update.Size = New System.Drawing.Size(240, 40)
+        Me.btn_update.TabIndex = 25
+        Me.btn_update.Text = "CHECK FOR UPDATES"
+        Me.btn_update.UseVisualStyleBackColor = False
+        '
+        'lbl_version
+        '
+        Me.lbl_version.AutoSize = False
+        Me.lbl_version.Location = New System.Drawing.Point(850, 76)
+        Me.lbl_version.Name = "lbl_version"
+        Me.lbl_version.Size = New System.Drawing.Size(240, 40)
+        Me.lbl_version.TabIndex = 26
+        Me.lbl_version.Text = ""
+        Me.lbl_version.TextAlign = System.Drawing.ContentAlignment.MiddleLeft
+        '
         'frm_settings
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 18.0!)
@@ -240,6 +338,7 @@ Partial Class frm_settings
         Me.Controls.Add(Me.grp_daily)
         Me.Controls.Add(Me.lbl_note)
         Me.Controls.Add(Me.lbl_dbfile)
+        Me.Controls.Add(Me.grp_online)
         Me.Font = New System.Drawing.Font("Tahoma", 11.25!)
         Me.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None
         Me.Name = "frm_settings"
@@ -250,6 +349,8 @@ Partial Class frm_settings
         Me.grp_backup.PerformLayout()
         Me.grp_daily.ResumeLayout(False)
         Me.grp_daily.PerformLayout()
+        Me.grp_online.ResumeLayout(False)
+        Me.grp_online.PerformLayout()
         Me.ResumeLayout(False)
         Me.PerformLayout()
     End Sub
@@ -273,4 +374,12 @@ Partial Class frm_settings
     Friend WithEvents btn_openfolder As System.Windows.Forms.Button
     Friend WithEvents lbl_note As System.Windows.Forms.Label
     Friend WithEvents lbl_dbfile As System.Windows.Forms.Label
+    Friend WithEvents grp_online As System.Windows.Forms.GroupBox
+    Friend WithEvents chk_usage As System.Windows.Forms.CheckBox
+    Friend WithEvents chk_notices As System.Windows.Forms.CheckBox
+    Friend WithEvents lbl_online As System.Windows.Forms.Label
+    Friend WithEvents btn_register As System.Windows.Forms.Button
+    Friend WithEvents btn_forget As System.Windows.Forms.Button
+    Friend WithEvents btn_update As System.Windows.Forms.Button
+    Friend WithEvents lbl_version As System.Windows.Forms.Label
 End Class

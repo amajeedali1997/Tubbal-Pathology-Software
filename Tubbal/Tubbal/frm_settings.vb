@@ -8,7 +8,9 @@ Public Class frm_settings
         txt_folder.Text = s.Folder
         num_keep.Value = Math.Min(num_keep.Maximum, s.Keep)
         lbl_dbfile.Text = "Database file: " & DatabaseFile
+        lbl_version.Text = "This is version " & VersionText()
         ShowLastBackup()
+        ShowOnline()
     End Sub
 
     Private Sub ShowLastBackup()
@@ -87,6 +89,72 @@ Public Class frm_settings
 
     Private Sub btn_openfolder_Click(sender As Object, e As EventArgs) Handles btn_openfolder.Click
         If Directory.Exists(txt_folder.Text) Then OpenLink(txt_folder.Text) Else Inform("This folder will be created with the first backup.", "Daily Backup")
+    End Sub
+
+    ' ---------- Internet ----------
+
+    Private Sub ShowOnline()
+        Dim s As ConnectSettings = LoadConnectSettings()
+        chk_usage.Checked = s.Usage
+        chk_notices.Checked = s.Notices
+        btn_register.Text = If(s.Registered, "UPDATE LAB DETAILS", "REGISTER THIS LAB")
+        btn_forget.Enabled = s.Registered
+    End Sub
+
+    ' Click and not CheckedChanged, so that only the user's own clicks are saved.
+    Private Sub SaveOnline(sender As Object, e As EventArgs) Handles chk_usage.Click, chk_notices.Click
+        Try
+            ChangeConnectSettings(Sub(s)
+                                      s.Asked = True
+                                      s.Usage = chk_usage.Checked
+                                      s.Notices = chk_notices.Checked
+                                  End Sub)
+        Catch ex As Exception
+            ShowError(ex)
+            ShowOnline()
+        End Try
+    End Sub
+
+    Private Sub btn_register_Click(sender As Object, e As EventArgs) Handles btn_register.Click
+        Using f As New frm_register()
+            f.ShowDialog(Me)
+        End Using
+        ShowOnline()
+    End Sub
+
+    Private Async Sub btn_forget_Click(sender As Object, e As EventArgs) Handles btn_forget.Click
+        If Not Confirm("Delete your lab's contact details from the SIRPI SOFTWARES website?", "Remove Lab Details") Then Return
+        Try
+            btn_forget.Enabled = False
+            Await ForgetLabAsync()
+            Inform("Your lab's details were removed.")
+        Catch ex As Exception
+            Warn("The details could not be removed. Please check the internet connection and try again.")
+        End Try
+        If Not IsDisposed Then ShowOnline()
+    End Sub
+
+    Private Async Sub btn_update_Click(sender As Object, e As EventArgs) Handles btn_update.Click
+        Try
+            btn_update.Enabled = False
+            btn_update.Text = "CHECKING..."
+            Dim found As NewVersion = Await FindUpdateAsync()
+            If IsDisposed Then Return
+            If found Is Nothing Then
+                Inform("You have the latest version of Tubbal (" & VersionText() & ").", "Check for Updates")
+            ElseIf Confirm("Tubbal " & found.Number.ToString() & " is available. You have version " & VersionText() & "." & vbCrLf & vbCrLf &
+                           "To update, download the new setup file, close Tubbal and run it. Your data is kept, but export a backup first to be safe." & vbCrLf & vbCrLf &
+                           "Open the download page now?", "Check for Updates") Then
+                OpenLink(found.Link.AbsoluteUri)
+            End If
+        Catch ex As Exception
+            If Not IsDisposed Then Warn("Tubbal could not check for updates. Please check the internet connection and try again.", "Check for Updates")
+        Finally
+            If Not IsDisposed Then
+                btn_update.Text = "CHECK FOR UPDATES"
+                btn_update.Enabled = True
+            End If
+        End Try
     End Sub
 
 End Class

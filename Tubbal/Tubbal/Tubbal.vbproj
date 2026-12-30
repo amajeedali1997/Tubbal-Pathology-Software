@@ -64,6 +64,8 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
     <Reference Include="System.Xml.Linq" />
@@ -198,6 +200,22 @@
     <Compile Include="mdl_con.vb" />
     <Compile Include="mdl_about.vb" />
     <Compile Include="mdl_backup.vb" />
+    <Compile Include="mdl_connect.vb" />
+    <Compile Include="ctl_notice.vb">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="frm_connect.Designer.vb">
+      <DependentUpon>frm_connect.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frm_connect.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frm_register.Designer.vb">
+      <DependentUpon>frm_register.vb</DependentUpon>
+    </Compile>
+    <Compile Include="frm_register.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="frm_settings.vb">
       <SubType>Form</SubType>
     </Compile>

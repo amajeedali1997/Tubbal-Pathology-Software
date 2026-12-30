@@ -1,6 +1,6 @@
 ; Tubbal installer. Build Tubbal.sln in Release first, then compile this file with Inno Setup 6.
 ; FastReport Open Source and SQLite are part of the Release output, so they are installed with the program.
-#define AppVersion "2.0.0"
+#define AppVersion "2.1.0"
 #ifndef BuildDir
   #define BuildDir "..\Tubbal\bin\Release"
 #endif

@@ -72,6 +72,55 @@
     Private Sub Timer1_Tick(sender As Object, e As EventArgs) Handles Timer1.Tick
         lbl_time.Text = TimeOfDay.ToString("h:mm:ss tt")
         If backupChecked <> Date.Today Then CheckDailyBackup()      ' also when Tubbal stays open overnight
+        If Date.Now >= nextOnlineCheck Then CheckOnline()
+    End Sub
+
+    ' ---------- Usage count and notices (only if the user allowed them) ----------
+
+    Private Const OnlineCheckHours As Integer = 4
+    Private nextOnlineCheck As Date = Date.MaxValue
+    Private noticeCard As ctl_notice
+    Private ReadOnly waitingNotices As New List(Of Notice)
+
+    Private Sub StartOnline() Handles MyBase.Shown
+        ' Let the window appear first. Only an administrator, who can also see Settings, is asked.
+        BeginInvoke(Sub()
+                        If btn_settings.Visible AndAlso Not LoadConnectSettings().Asked Then frm_connect.Ask(Me)
+                        CheckOnline()
+                    End Sub)
+    End Sub
+
+    Private Async Sub CheckOnline()
+        nextOnlineCheck = Date.Now.AddHours(OnlineCheckHours)
+        Await PingQuietlyAsync()
+        Dim found As List(Of Notice) = Await NewNoticesAsync()
+        If IsDisposed OrElse Not Visible Then Return        ' logged out in the meantime
+        If noticeCard IsNot Nothing Then Return             ' the next check brings the rest
+        waitingNotices.Clear()
+        waitingNotices.AddRange(found)
+        ShowNextNotice()
+    End Sub
+
+    Private Sub ShowNextNotice()
+        If waitingNotices.Count = 0 Then Return
+        Dim n As Notice = waitingNotices(0)
+        waitingNotices.RemoveAt(0)
+        noticeCard = New ctl_notice(n) With {.Anchor = AnchorStyles.Bottom Or AnchorStyles.Right}
+        noticeCard.Location = New Point(ClientSize.Width - noticeCard.Width - 16, StatusStrip1.Top - noticeCard.Height - 12)
+        AddHandler noticeCard.Closed, Sub()
+                                          Try
+                                              ChangeConnectSettings(Sub(s) If Not s.Seen.Contains(n.Id) Then s.Seen.Add(n.Id))
+                                          Catch ex As Exception
+                                              ShowError(ex)
+                                          End Try
+                                          Dim card As ctl_notice = noticeCard
+                                          noticeCard = Nothing
+                                          Controls.Remove(card)
+                                          BeginInvoke(Sub() card.Dispose())     ' not while its button is still handling the click
+                                          ShowNextNotice()
+                                      End Sub
+        Controls.Add(noticeCard)
+        noticeCard.BringToFront()
     End Sub
 
     Private Sub frm_main_Load(sender As Object, e As EventArgs) Handles MyBase.Load

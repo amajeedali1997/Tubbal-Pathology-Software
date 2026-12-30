@@ -6,7 +6,7 @@ bin/
 obj/
 packages/
 Tubbal/Installer/Output/
-
+WordPress/
 # Databases and backups (can hold patient data)
 *.bak
 *.db
